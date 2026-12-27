@@ -42,6 +42,11 @@ export class Store {
     for (let i = 0; i < rows.length; i += 500) await this.insert(this.pool, rows.slice(i, i + 500), undefined, replace);
   }
 
+  /** Takes rows that failed their check out of use. They are kept, because someone may want to look at them. */
+  async setAside(stream: Stream, seqs: number[]): Promise<void> {
+    if (seqs.length > 0) await this.pool.query('WITH bad AS (DELETE FROM journal WHERE stream = $1 AND seq = ANY($2::bigint[]) RETURNING *) INSERT INTO set_aside SELECT * FROM bad', [stream, seqs]);
+  }
+
   /** Accepts shipped rows only from the newest known epoch and only directly after what is already here. */
   async receive(stream: Stream, epoch: number, after: number, upTo: number, rows: Row[]): Promise<{ mark: number } | { stale: number }> {
     const db = await this.pool.connect();

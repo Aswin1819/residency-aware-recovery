@@ -26,7 +26,7 @@ export const DESIGNS = {
   'sync-abroad-key-at-home': { standby: 'b1', sync: true, fallback: false, encrypted: true, keyAt: 'a2' },
   /** A full second region in the country, synchronous. */
   'second-region': { standby: 'a2', sync: true, fallback: false, encrypted: false, keyAt: null },
-  /** The same, but it carries on alone when the second region does not answer for a second. */
+  /** The same, but it carries on alone when the second region has not answered for about 2.5 s: a last reply older than 1.5 s, seen for 1 s. */
   'second-region-fallback': { standby: 'a2', sync: true, fallback: true, encrypted: false, keyAt: null },
 } as const satisfies Record<string, Design>;
 export type DesignName = keyof typeof DESIGNS;
@@ -103,7 +103,7 @@ export async function runStock(name: DesignName, scenario: Scenario, clients = 4
         await wipe(where.a1p);
       })();
       if (at) {
-        // Same patience as the lease of the system under study.
+        // Same patience as the lease of the system under study. There is no detection or fencing here: a fixed wait, then the promotion.
         await sleep(DETECT_MS);
         await find(at).promote();
         active = pool(PORTS.pg[at], clients * STREAMS.length); home = at;

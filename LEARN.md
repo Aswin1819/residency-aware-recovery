@@ -69,6 +69,8 @@ gives a loss bound, and a reason to refuse when it is used up.
   A test that asks "does every class take writes again?" did.
 - **Move the clients in every design at the same moment.** In our first comparison, the PostgreSQL designs went on writing to the dying region a little longer
   than ours. That made them look worse than they are.
+- **Finding damage is not enough.** Our recovery noticed a damaged row and left it where it was. Its number was then taken when the next write needed it, the site stopped, started again and stopped again: one bad row kept every
+  class closed. Now such a row moves to a table of its own. A second review found this, in the code that fixed the findings of the first.
 - **A log line is a copy.** So is an error message, a backup, an index in a foreign region and a support ticket.
 
 ## 5. Exercises
@@ -133,7 +135,7 @@ knows them, which is just after the start. Compressed data would be missed.
 
 **Could B1 ask A1 for plain data?** Requests between sites are signed, and the form of the answer depends on who asks. B1 gets what B1 may have. The test tries it.
 
-**What breaks first at scale?** The receipts: about 100 bytes per write in etcd, which is meant for a few gigabytes. Then the single writer per class.
+**What breaks first at scale?** The receipts: about 60 to 450 bytes per write in etcd, depending on how many share a batch, which is meant for a few gigabytes. Then the single writer per class.
 
 **What if the key site is stolen?** Whoever also gets the copies abroad can read `sealed`. Splitting the key would fix that. See decision 004.
 
@@ -149,9 +151,9 @@ I sorted data into four classes by what may leave: everything, a ciphertext, onl
 
 The first finding is simple. An encrypted copy abroad is worthless if its key was in the region. Putting a few hundred bytes of keys in a second place at home made every one of those records readable again. You do not need a second region for that.
 
-The second finding is about proof. Before a client hears 'saved', a receipt with no content goes to a witness abroad. After the disaster the survivor reads the receipts, compares them with the copies it can find, and signs a report that says for each write: kept, unreadable or lost. I checked those reports against what the clients had really been told, with crashes at every step.
+The second finding is about proof. Before a client hears 'saved', a receipt with no content goes to a witness abroad. After the disaster the survivor reads the receipts, compares them with the copies it can find, and signs a report that says for each write: kept, unreadable or lost. I checked those reports against what the clients had really been told, with crashes at eight named steps.
 
-I also compared it with plain PostgreSQL. If you have a second region at home, synchronous replication lost nothing either and was three to five times faster per write. The trouble starts when it is set to carry on alone after a timeout: then it lost 52 to 80 writes per class in each run, and nobody could say which.
+I also compared it with plain PostgreSQL. If you have a second region at home, synchronous replication lost nothing either and was three to five times faster per write. The trouble starts when it is set to carry on alone after a timeout and the link fails first: then it lost 52 to 80 writes per class in each run, and nobody could say which.
 
 I missed two of my own targets. Writes take about 160 milliseconds instead of 100, and opening again takes up to 12 seconds instead of 10. The first one I can explain: receipts travel one batch at a time. I left both numbers in.
 

@@ -70,7 +70,7 @@ real key hardware, legal classification.
 
 ## Size
 
-50-300 writes/s of about 600 bytes. One receipt is about 100 bytes in etcd, so 10 million writes need about 1 GB there: above that,
+50-300 writes/s of about 600 bytes. One receipt is 60 to 450 bytes in etcd, depending on how many writes share a batch, so 10 million writes need 1 to 4 GB there: above that,
 receipts must be folded into roots, with leaves kept elsewhere. Round trips: 10 ms in the country, 80 ms across the border.
 On the laptop: four PostgreSQL servers, three etcd members, four or five Node processes, about 1 GB of memory.
 
@@ -119,7 +119,7 @@ one state. (6) Sign the report, store it with the witness. (7) Open each class.
 | lost | no matching copy exists |
 
 If the recovering site may not open or serve a class under the policy, it refuses to, and the refusal is in the report. A copy that fails
-its check does not hide a good one elsewhere. The report is stored abroad, so for `silent` it contains no numbers at all.
+its check does not hide a good one elsewhere; it is set aside and never served. The report is stored abroad, so for `silent` it contains no numbers at all.
 
 A receipt can exist for a write whose client never got an answer. The report therefore says "witnessed", and a client
 proves its own acknowledgement with the signed answer it holds. Beyond the last receipt the report states a number: at most

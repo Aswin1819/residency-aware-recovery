@@ -34,6 +34,27 @@ test('the recovering site loses the witness while it takes over, and finishes la
   } finally { await lab.down(); }
 });
 
+test('damaged rows are set aside: they are never served and do not stop the new home', async () => {
+  const seen: unknown[] = [];
+  const r = await runSystem({ topology: 'T2', seconds: 2, trouble: async (lab) => {
+    for (const stream of ['open', 'homebound', 'silent']) await post(lab.port('a1'), '/write', { stream, key: 'once', body: 'as written' });
+    await sleep(500);
+    await lab.net.cut(['a1', 'a2']);
+    await sleep(500);
+    // The open row is damaged in both places, and the silent one is the last A2 has: its number has to be free for the next write.
+    const damage = (where: string): string => `UPDATE journal SET body = 'damaged' WHERE ${where} RETURNING body AS v`;
+    assert.equal((await bodies(PORTS.pg.b1, damage(`stream = 'open' AND key = 'once'`))).length, 1);
+    assert.equal((await bodies(PORTS.pg.a2, damage(`key = 'once' OR (stream = 'silent' AND seq = (SELECT max(seq) FROM journal WHERE stream = 'silent'))`))).length, 4);
+  }, after: async (lab) => {
+    for (const stream of ['open', 'homebound', 'silent']) seen.push((await post(lab.port('a2'), '/read', { stream, key: 'once' })).body);
+    assert.equal((await bodies(PORTS.pg.a2, 'SELECT body AS v FROM set_aside')).length, 4, 'kept for a later look');
+  } });
+  assert.deepEqual(seen.map((s) => (s as { status: string }).status), ['lost', 'unknown', 'unknown']);
+  assert.ok(!JSON.stringify(seen).includes('damaged'));
+  assert.equal(r.restarts, 0);
+  assert.ok(Object.values(r.classes).every((c) => c.reopened !== null && c.wrong === 0));
+});
+
 test('T0 with a copy budget: a site without the tag key says that a record may be old or missing', async () => {
   const r = await runSystem({ topology: 'T0', budgets: { copy: 50 }, seconds: 3, trouble: async (lab) => { await lab.net.cut(['a1', 'b1']); await sleep(1500); } });
   assert.ok(r.classes.open.lost > 0 && r.classes.open.lost <= 50, `lost ${r.classes.open.lost}`);

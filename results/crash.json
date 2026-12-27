@@ -10,9 +10,9 @@
  "runs": [
   {
    "id": "T1/write/after-commit/region-lost-at-once",
-   "at": "2026-12-27T15:32:37.012Z",
+   "at": "2026-12-27T16:11:12.824Z",
    "result": {
-    "acked": 30,
+    "acked": 25,
     "unnamed": 0,
     "wrong": 0,
     "problems": 0,
@@ -20,14 +20,15 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T2/write/after-commit/region-lost-at-once",
-   "at": "2026-12-27T15:32:59.062Z",
+   "at": "2026-12-27T16:11:40.603Z",
    "result": {
-    "acked": 34,
+    "acked": 38,
     "unnamed": 0,
     "wrong": 0,
     "problems": 0,
@@ -35,87 +36,13 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T1/write/after-commit/restart-then-loss",
-   "at": "2026-12-27T15:33:21.770Z",
-   "result": {
-    "acked": 114,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T2/write/after-commit/restart-then-loss",
-   "at": "2026-12-27T15:33:50.078Z",
-   "result": {
-    "acked": 123,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T1/write/after-copy/region-lost-at-once",
-   "at": "2026-12-27T15:34:17.373Z",
-   "result": {
-    "acked": 175,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T2/write/after-copy/region-lost-at-once",
-   "at": "2026-12-27T15:34:41.874Z",
-   "result": {
-    "acked": 36,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T1/write/after-copy/restart-then-loss",
-   "at": "2026-12-27T15:35:03.318Z",
-   "result": {
-    "acked": 261,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T2/write/after-copy/restart-then-loss",
-   "at": "2026-12-27T15:35:33.188Z",
+   "at": "2026-12-27T16:12:05.035Z",
    "result": {
     "acked": 129,
     "unnamed": 0,
@@ -125,12 +52,93 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T2/write/after-commit/restart-then-loss",
+   "at": "2026-12-27T16:12:34.511Z",
+   "result": {
+    "acked": 122,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T1/write/after-copy/region-lost-at-once",
+   "at": "2026-12-27T16:13:05.392Z",
+   "result": {
+    "acked": 174,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T2/write/after-copy/region-lost-at-once",
+   "at": "2026-12-27T16:13:33.458Z",
+   "result": {
+    "acked": 30,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T1/write/after-copy/restart-then-loss",
+   "at": "2026-12-27T16:14:55.915Z",
+   "result": {
+    "acked": 264,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T2/write/after-copy/restart-then-loss",
+   "at": "2026-12-27T16:15:30.925Z",
+   "result": {
+    "acked": 129,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T1/write/after-witness/region-lost-at-once",
-   "at": "2026-12-27T15:36:00.851Z",
+   "at": "2026-12-27T16:16:01.785Z",
    "result": {
     "acked": 117,
     "unnamed": 0,
@@ -140,12 +148,13 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T2/write/after-witness/region-lost-at-once",
-   "at": "2026-12-27T15:36:25.880Z",
+   "at": "2026-12-27T16:16:28.728Z",
    "result": {
     "acked": 117,
     "unnamed": 0,
@@ -155,14 +164,15 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T1/write/after-witness/restart-then-loss",
-   "at": "2026-12-27T15:36:48.814Z",
+   "at": "2026-12-27T16:16:56.996Z",
    "result": {
-    "acked": 209,
+    "acked": 198,
     "unnamed": 0,
     "wrong": 0,
     "problems": 0,
@@ -170,14 +180,15 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T2/write/after-witness/restart-then-loss",
-   "at": "2026-12-27T15:37:19.151Z",
+   "at": "2026-12-27T16:17:31.443Z",
    "result": {
-    "acked": 211,
+    "acked": 210,
     "unnamed": 0,
     "wrong": 0,
     "problems": 0,
@@ -185,42 +196,13 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T1/recovery/recover-epoch",
-   "at": "2026-12-27T15:37:47.228Z",
-   "result": {
-    "acked": 182,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T2/recovery/recover-epoch",
-   "at": "2026-12-27T15:38:17.192Z",
-   "result": {
-    "acked": 192,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T1/recovery/recover-fence",
-   "at": "2026-12-27T15:38:48.526Z",
+   "at": "2026-12-27T16:18:04.523Z",
    "result": {
     "acked": 169,
     "unnamed": 0,
@@ -230,12 +212,13 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
-   "id": "T2/recovery/recover-fence",
-   "at": "2026-12-27T15:39:18.376Z",
+   "id": "T2/recovery/recover-epoch",
+   "at": "2026-12-27T16:18:37.574Z",
    "result": {
     "acked": 186,
     "unnamed": 0,
@@ -245,14 +228,47 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T1/recovery/recover-fence",
+   "at": "2026-12-27T16:19:11.062Z",
+   "result": {
+    "acked": 183,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T2/recovery/recover-fence",
+   "at": "2026-12-27T16:19:43.817Z",
+   "result": {
+    "acked": 183,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T1/recovery/recover-sealed",
-   "at": "2026-12-27T15:39:49.644Z",
+   "at": "2026-12-27T16:20:16.211Z",
    "result": {
-    "acked": 178,
+    "acked": 182,
     "unnamed": 0,
     "wrong": 0,
     "problems": 0,
@@ -260,14 +276,15 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T2/recovery/recover-sealed",
-   "at": "2026-12-27T15:40:23.029Z",
+   "at": "2026-12-27T16:31:26.970Z",
    "result": {
-    "acked": 192,
+    "acked": 186,
     "unnamed": 0,
     "wrong": 0,
     "problems": 0,
@@ -275,14 +292,15 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T1/recovery/recover-before-report",
-   "at": "2026-12-27T15:40:55.793Z",
+   "at": "2026-12-27T16:32:02.074Z",
    "result": {
-    "acked": 183,
+    "acked": 161,
     "unnamed": 0,
     "wrong": 0,
     "problems": 0,
@@ -290,12 +308,45 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   },
   {
    "id": "T2/recovery/recover-before-report",
-   "at": "2026-12-27T15:41:27.005Z",
+   "at": "2026-12-27T16:32:33.937Z",
+   "result": {
+    "acked": 173,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T1/recovery/recover-after-report",
+   "at": "2026-12-27T16:33:22.824Z",
+   "result": {
+    "acked": 162,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0,
+    "notReopened": 0
+   }
+  },
+  {
+   "id": "T2/recovery/recover-after-report",
+   "at": "2026-12-27T16:34:00.034Z",
    "result": {
     "acked": 183,
     "unnamed": 0,
@@ -305,40 +356,22 @@
     "doubleHome": 0,
     "violations": 0,
     "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T1/recovery/recover-after-report",
-   "at": "2026-12-27T15:41:57.332Z",
-   "result": {
-    "acked": 168,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
-   }
-  },
-  {
-   "id": "T2/recovery/recover-after-report",
-   "at": "2026-12-27T15:42:26.998Z",
-   "result": {
-    "acked": 189,
-    "unnamed": 0,
-    "wrong": 0,
-    "problems": 0,
-    "misleadingReads": 0,
-    "doubleHome": 0,
-    "violations": 0,
-    "restarts": 1,
-    "sealedLost": 0
+    "sealedLost": 0,
+    "notReopened": 0
    }
   }
  ],
- "spoiled": [],
+ "spoiled": [
+  {
+   "id": "T1/write/after-copy/restart-then-loss",
+   "at": "2026-12-27T16:13:57.745Z",
+   "error": "Error: the network simulator ended with 3221226505: "
+  },
+  {
+   "id": "T2/recovery/recover-sealed",
+   "at": "2026-12-27T16:20:52.589Z",
+   "error": "Error: the network simulator ended with 3221226505: "
+  }
+ ],
  "failed": []
 }

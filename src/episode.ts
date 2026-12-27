@@ -33,7 +33,7 @@ export async function afterLoss<T>(net: Network, work: () => Promise<T>): Promis
     const r = await work();
     if (net.died) throw new Error(net.died);
     return r;
-  } catch (e) { throw net.died ? new Error(net.died) : new CheckFailed(String(e), { cause: e }); }
+  } catch (e) { throw net.died ? new Error(net.died) : e instanceof CheckFailed ? e : new CheckFailed(String(e), { cause: e }); }
 }
 /** Gives every class that may open some time to do so. A class that stays closed keeps `reopened: null`. */
 export const allOpen = async (w: Workload, home: string, streams: readonly Stream[]): Promise<void> => { await until('every class to open', 10_000, async () => streams.every((s) => w.acked(s).some((a) => a.by === home))).catch(() => undefined); };
@@ -65,10 +65,10 @@ export function summarize(stream: Stream, all: Attempt[], cutAt: number, newHome
   };
 }
 
-/** Asks the new home for every record of the classes with key tags and compares with what clients know was saved. */
+/** Asks the new home for every record of the classes with key tags that it may serve, and compares with what clients know was saved. */
 async function readBack(lab: Lab, w: Workload): Promise<Pick<SystemResult, 'misleadingReads' | 'reads'>> {
   const last = new Map<string, Attempt>(), reads: Record<string, number> = {};
-  for (const a of w.acked()) if (a.stream === 'open' || a.stream === 'sealed') { const k = `${a.stream} ${a.key}`, b = last.get(k); if (!b || a.ack!.seq > b.ack!.seq) last.set(k, a); }
+  for (const a of w.acked()) if ((a.stream === 'open' || a.stream === 'sealed') && mayServe(a.stream, lab.recoverySite)) { const k = `${a.stream} ${a.key}`, b = last.get(k); if (!b || a.ack!.seq > b.ack!.seq) last.set(k, a); }
   let misleadingReads = 0;
   for (const a of last.values()) {
     const r = await post<{ status: string; seq?: number }>(lab.port(lab.recoverySite), '/read', { stream: a.stream, key: a.key });

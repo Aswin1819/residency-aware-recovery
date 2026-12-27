@@ -171,8 +171,14 @@ const routes: Record<string, (b: Req) => Promise<Reply>> = {
     if (!STREAMS.includes(b.stream) || b.rows.some((r) => r.stream !== b.stream)) return [400, { error: 'mixed classes' }];
     return [200, await store.receive(b.stream, broken.has('no-copy-fence') ? 1e9 : b.epoch, b.after, b.upTo, b.rows.map(fromWire))];
   },
-  '/fence': async (b) => { const known = broken.has('no-copy-fence') ? b.epoch : await store.fence(b.epoch); return known > b.epoch ? [409, { error: 'newer epoch' }] : [200, { marks: await store.marks() }]; },
+  // Only a site that may be home of every class can fence another one or learn how far its classes go.
+  '/fence': async (b) => {
+    if (!mayServe('homebound', b.from!)) return [403, { error: 'only a site at home may fence' }];
+    const known = broken.has('no-copy-fence') ? b.epoch : await store.fence(b.epoch); return known > b.epoch ? [409, { error: 'newer epoch' }] : [200, { marks: await store.marks() }];
+  },
   '/copies': async (b) => {
+    // Checked before looking, so that the answer does not tell whether there are rows.
+    if (!STREAMS.includes(b.stream) || formFor(b.stream, cfg.place, b.from!) === 'nothing') return [403, { status: 'refused', why: 'policy' }];
     const rows = fitting(await store.rows(b.stream, b.after, Math.min(b.limit, 1000)));
     return [200, { rows: rows.map((r) => toWire(r, cfg.place, b.from!)) }];
   },

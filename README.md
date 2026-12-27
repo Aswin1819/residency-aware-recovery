@@ -2,13 +2,14 @@
 
 **If data may not leave a country, what can really survive losing its region, and how can the system prove what it kept, lost or refused to do?**
 
-Only data that has **its bytes and its key** in another place the rule allows. Nothing else can be saved, but it can be named.
+Only data that has **its bytes and its key** in another place the rule allows. Nothing else can be saved. It can be named, if a receipt without content may leave.
 Over 18 simulated losses of a region (9 of them with a network failure first), clients held 6,353 confirmations for writes of the three classes that keep a receipt:
 
 - **2,227 of those writes did not survive in readable form. The signed report named every one of them**, and no reported state was wrong. Plain PostgreSQL replication has no such report.
+  The fourth class, `silent`, may not leave even a receipt. In T0 and T1 all 9,979 of its writes were lost, and nobody can list them.
 - **A few hundred bytes of keys at a second place in the country saved every encrypted record** (596 of 596). With the key only in the lost region, 0 of 557 could be read.
-- **If the country has a second region, plain synchronous PostgreSQL also lost nothing, and it was faster**: median write 31-48 ms against 154-162 ms here, and open again after 3.2-3.5 s against 9-12 s. When it was
-  set to carry on alone after one second, it lost 52-80 writes per class and run without a trace.
+- **If the country has a second region, plain synchronous PostgreSQL also lost nothing, and it was faster**: median write 31-48 ms against 154-162 ms here, and open again after 3.2-3.5 s (3 s of that a fixed wait)
+  against 9-12 s. When it was set to carry on alone and the link failed before the region did, it lost 52-80 writes per class and run without a trace.
 
 ```mermaid
 flowchart LR
@@ -84,11 +85,11 @@ Clients stop using that region at the same moment in every design.
 | The same, encrypted, key in the region | 0% | 0% | 0% | 0% | **ciphertext of 2 classes** | 1-2 ms | never |
 | Synchronous encrypted copy abroad, key also at a second place | 100% | 100% | 100% | 100% | **ciphertext of 2 classes** | 92-107 ms | 3.3-3.7 s |
 | Second region at home, synchronous | 100% | 100% | 100% | 100% | none | 31-44 ms | 3.2-3.4 s |
-| This project T0: nothing else at home | 100% | 0%³ | 0%³ | 0% | none | 154-181 ms | 7.9-9.2 s (`open`) |
+| This project T0: nothing else at home | 100% | 0%³ | 0%³ | 0% | none | 154-181 ms | 7.9-9.1 s (`open`) |
 | This project T1: key site | 100% | 100% | 0%³ | 0% | none | 156-170 ms | 9.6-10.9 s |
 | This project T2: second region | 100% | 100% | 100% | 100% | none | 154-162 ms | 9.3-11.7 s |
 
-¹ Range over runs and classes of the per-run median; for this project without `silent`, which waits for no receipt (4-7 ms in T0 and T1, 48-53 ms in T2). ² From the loss to the first acknowledged write. ³ Every one of these writes is named in the report.
+¹ Range over runs and classes of the per-run median; for this project without `silent`, which waits for no receipt (4-7 ms in T0 and T1, 48-53 ms in T2). ² From the loss to the first acknowledged write. The PostgreSQL designs wait a fixed 3 s and promote the standby, with no detection or fencing. This project waits for a real lease to end. ³ Every one of these writes is named in the report.
 
 **The link to the second place fails four seconds before the loss**
 
@@ -96,8 +97,9 @@ Clients stop using that region at the same moment in every design.
 |---|---|---|
 | Asynchronous copy abroad | 320-372 | no report |
 | Second region, synchronous | 0; it stops answering all writes | no report |
-| Second region, carries on alone after 1 s | 52-80 | no report |
-| T1 | `open`, `sealed`: 0, new ones refused with a reason. `homebound`: 184-189 | all |
+| Synchronous encrypted copy abroad, key also at a second place | 0; it stops answering all writes | no report |
+| Second region, carries on alone after about 2.5 s | 52-80 | no report |
+| T1 | `open`, `sealed`: 0, new ones refused with a reason. `homebound`: 184-189. `silent`: 1,062-1,134 | all except `silent` |
 | T2 | 0; only `homebound` and `silent` are refused | nothing to name |
 
 **Lag budget for receipts** (`homebound`, T1). *Unnamed* = acknowledged, lost and missing from the report. In these runs the witness is unreachable for two seconds before the loss.
@@ -112,7 +114,8 @@ Clients stop using that region at the same moment in every design.
 **Cut off but still running.** *Double home* = acknowledgements by the old home after the first one by the new home. Asynchronous copy: 193-198 per run. Second region with fallback: 200-231.
 Strict synchronous: 0. This project: 0. After A1 came back, all 81-84 `homebound` writes per run that the T1 report had called lost were found, checked against their receipts and accepted.
 
-**Crashes.** A process killed at 11 named steps of a write or a recovery, in T1 and T2 (22 cases, 3,378 acknowledged writes with receipts): 0 unnamed, 0 wrong states, 0 misleading reads, 0 double homes, 0 leaks.
+**Crashes.** A process killed at 8 named steps of a write or a recovery, in 11 situations, each in T1 and T2 (22 cases, 3,321 acknowledged writes with receipts): 0 unnamed, 0 wrong states, 0 misleading reads of `open` and `sealed`, 0 double homes, 0 leaks,
+and every class took writes again.
 
 **Each safeguard is needed.** [Nine safeguards](src/ablation.ts) are switched off one at a time. Each time a check fails that passes with it, for example 179 unnamed writes without receipts and 44 unreadable ones when
 the key is stored late. CI repeats this.
@@ -120,8 +123,11 @@ the key is stored late. CI repeats this.
 **Targets set before measuring:** no unnamed write, no wrong state, no leak, no double home, `sealed` complete in T1, everything complete in T2: **met**. Open again within 10 s: **missed** (up to 11.7 s).
 Median write at most 100 ms: **missed** (154-190 ms over both scenarios), because receipts of one class are sent one batch at a time and a write often waits for the batch before it.
 
-**Spoiled runs:** 2 of 132. The simulator crashed with a Node error known on this computer, and the runs were repeated. The first was counted as a failure of the design until repeats showed the cause; the note is in
+**Spoiled runs:** 4 of 134. The simulator crashed with a Node error known on this computer, and the runs were repeated. Twice the measuring program itself stopped without a message and was started again. The first spoiled run was counted as a failure of the design until repeats showed the cause; the note is in
 [compare.json](results/compare.json). A run in which something fails *after* the loss for any other reason is reported and never repeated. There was none.
+
+**Which version was measured:** all of it at commit `c088c01`, except the crashes, which were repeated after a later fix. That fix concerns damaged rows and who may call internal routes, so the other numbers were not measured again.
+The tests, including all nine safeguards, pass on the final version.
 
 ### Which one to use
 

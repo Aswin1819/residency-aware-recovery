@@ -97,6 +97,9 @@ export async function becomeHome(x: RecoverContext, pending: Pending | null): Pr
     }
     const adopted = receipted ? end - head.seq : 0;
     if (serve) {
+      // What was not accepted must not be served, and its number must be free for the next write. A right ciphertext without its key stays.
+      const accepted = new Set(good.map((r) => r.seq)), locked = new Set(states.filter((s) => s[1] === 'unreadable').map((s) => s[0]));
+      await store.setAside(stream, [...held.keys()].filter((s) => !accepted.has(s) && !locked.has(s)));
       await store.adopt(good);
       if (end > 0) await store.setMark(stream, end);
       const lane = new Lane(stream, x, end, head, Object.fromEntries(x.copyPlaces.map((p) => [p, marks[p]?.[stream] ?? 0])));

@@ -29,10 +29,10 @@
    "failed": []
   },
   "crash": {
-   "first": "2026-12-27T15:32:37.012Z",
-   "last": "2026-12-27T15:42:26.998Z",
+   "first": "2026-12-27T16:11:12.824Z",
+   "last": "2026-12-27T16:34:00.034Z",
    "runs": 22,
-   "spoiled": 0,
+   "spoiled": 2,
    "failed": []
   },
   "ablation": {
@@ -2293,7 +2293,7 @@
  ],
  "crash": {
   "cases": 22,
-  "acked": 3378,
+  "acked": 3321,
   "harm": {
    "unnamed": 0,
    "wrong": 0,
@@ -2301,7 +2301,8 @@
    "misleadingReads": 0,
    "doubleHome": 0,
    "violations": 0,
-   "sealedLost": 0
+   "sealedLost": 0,
+   "notReopened": 0
   }
  },
  "safeguards": [

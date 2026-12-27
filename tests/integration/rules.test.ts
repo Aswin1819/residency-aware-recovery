@@ -47,6 +47,10 @@ test('a signed request counts only at the site it was sent to', async () => {
   assert.equal((await lab.postAs('a2', 'a1', '/copies', ask)).code, 200);
   assert.equal((await lab.postAs('a2', 'a1', '/copies', ask, 'b1')).code, 401);
 });
+test('the site abroad can neither fence a site at home nor find out how many rows a class has', async () => {
+  assert.equal((await lab.postAs('b1', 'a1', '/fence', { epoch: 1 })).code, 403);
+  for (const after of [0, 1_000_000]) for (const stream of ['homebound', 'silent']) assert.equal((await lab.postAs('b1', 'a1', '/copies', { stream, after, limit: 1 })).code, 403);
+});
 test('a site abroad writes nothing of a forbidden request to its log', async () => {
   for (const body of [`${h1.body}\0`, 'CNRY-homebound-'.repeat(10_000)]) assert.equal((await post(lab.port('b1'), '/write', { stream: 'homebound', key: h1.key, body })).code, 400);
 });
