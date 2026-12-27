@@ -1,5 +1,6 @@
 // Builds the simulated world, breaks it, and cleans it up.
 import type { ChildProcess } from 'node:child_process';
+import { createPrivateKey } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { Agent, request } from 'node:http';
@@ -9,7 +10,7 @@ import type { Budgets, Place, Stream, Topology } from './core/policy.ts';
 import { readReceipts } from './site/recover.ts';
 import type { Batch } from './core/receipts.ts';
 import type { Report } from './core/report.ts';
-import { newSigningKey } from './core/seal.ts';
+import { newSigningKey, signText } from './core/seal.ts';
 import { Etcd, startEtcd } from './infra/etcd.ts';
 import { PgServer, pgUrl, prepare, template } from './infra/pg.ts';
 import { PORTS } from './infra/ports.ts';
@@ -149,13 +150,20 @@ export class Lab {
     child.on('exit', () => { if (!this.closing && !this.gone.has(p) && this.sites[p] === child) { this.restarts++; void sleep(300).then(() => (this.closing || this.gone.has(p) ? undefined : this.startSite(p, ''))).catch(() => undefined); } });
   }
 
-  /** Registers the encryption keys as things that must never be seen abroad. */
+  /** Registers the encryption keys as things that must never be seen abroad: in traffic from now on, and in every file at the end. */
   async watchKeys(): Promise<void> {
     const db = new pg.Client(pgUrl(PORTS.pg.a1p));
     await db.connect();
     const { rows } = await db.query<{ kid: string; dek: Buffer }>('SELECT kid, dek FROM keys');
     await db.end();
     for (const k of rows) if (!this.keys.some((x) => x.kid === k.kid)) { this.keys.push(k); await this.net.needle(`key:${k.kid}`, k.dek); }
+  }
+
+  /** A request as another site would send it, signature included. */
+  async postAs(from: Place, to: Place, path: string, body: object, signedFor: Place = to): Promise<{ code: number; body: Record<string, unknown> }> {
+    const text = JSON.stringify({ from, ...body }), sig = signText({ place: from, key: createPrivateKey(this.privs[from]!) }, signedFor + path + text);
+    const r = await fetch(`http://127.0.0.1:${this.port(to)}${path}`, { method: 'POST', body: text, headers: { 'x-signature': sig } });
+    return { code: r.status, body: await r.json() as Record<string, unknown> };
   }
 
   /** Destroys a region: every process is killed and every file is deleted. */

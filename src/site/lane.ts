@@ -8,7 +8,7 @@ import type { Compare, Etcd } from '../infra/etcd.ts';
 import { sleep } from '../infra/proc.ts';
 import type { Authority } from './authority.ts';
 import { toReceipt } from './border.ts';
-import type { Row, Store } from './store.ts';
+import { fitting, type Row, type Store } from './store.ts';
 
 export interface Keys { kid: string; dek: Buffer; tagKey: Buffer }
 export interface LaneContext {
@@ -115,9 +115,11 @@ export class Lane {
     while (!this.stopped) {
       const after = this.marks[to] ?? 0;
       if (after >= this.committed) { await this.changed(); continue; }
-      const rows = await this.pending(after);
+      const committed = this.committed, found = await this.pending(after), rows = fitting(found), last = rows.at(-1)?.seq ?? 0;
+      // Numbers without a row are writes that a recovery called lost. The copy must be able to pass them.
+      const upTo = found.length < BATCH && rows.length === found.length ? Math.max(last, committed) : last;
       try {
-        const r = await this.x.ship(to, this.stream, this.epoch, after, rows.at(-1)!.seq, rows);
+        const r = await this.x.ship(to, this.stream, this.epoch, after, upTo, rows);
         if ('stale' in r) { this.x.authority.lose(this.epoch); return; }
         this.marks[to] = r.mark; this.down.delete(to);
         this.x.failpoint('after-copy');
@@ -179,7 +181,13 @@ export class Lane {
     }
     return false;
   }
-  async caughtUp(): Promise<void> { while (this.marks.witness !== undefined && this.marks.witness < this.committed && !this.stopped) await this.changed(); }
+  /** Waits until everything taken over has a receipt. Throws if this site stops being home meanwhile, so the takeover starts again. */
+  async caughtUp(): Promise<void> {
+    while (this.marks.witness !== undefined && this.marks.witness < this.committed) {
+      if (this.stopped || !this.x.authority.valid()) throw new Error('no longer home while taking over');
+      await this.changed();
+    }
+  }
   stop(): void {
     this.stopped = true;
     for (const w of [...this.queue, ...this.waiting]) w.done({ status: 'unconfirmed', why: 'not_home' });

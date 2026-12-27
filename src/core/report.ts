@@ -6,7 +6,7 @@ import { checkText, hashText, signText, type Signer } from './seal.ts';
 
 export interface StreamReport {
   stream: Stream;
-  /** The last receipt. null: this class keeps no receipts, so nothing can be said about what is missing. */
+  /** The last receipt. null: this class keeps no receipts. The report is stored abroad, so it says nothing about how many writes there were. */
   head: { seq: number; hash: string } | null;
   ranges: Range[];
   counts: Record<State, number>;
@@ -14,7 +14,7 @@ export interface StreamReport {
   adopted: number;
   /** At most this many further writes may have been acknowledged without a receipt. null: no limit known. */
   unnamedAtMost: number | null;
-  /** Rows a returned old home holds beyond the last receipt. They are listed, never applied by themselves. */
+  /** Rows a returned old home holds beyond the last receipt. They are counted, never applied by themselves. */
   stranded: number;
   opened: boolean;
   reason?: string;

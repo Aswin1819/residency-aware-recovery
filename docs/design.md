@@ -100,11 +100,13 @@ have the write. A finite budget bounds the loss by construction. If the bound wo
 
 **Receipt.** `C = SHA-256(class, seq, random 32 bytes, key, body)` and `E = SHA-256(class, seq, ciphertext)`. The random part
 travels only with the body, so C cannot be guessed. C proves that a found body is the acknowledged one. E proves that a
-ciphertext is the right one even when nobody can open it. Receipts are chained and signed by the home site.
+ciphertext is the right one even when nobody can open it. Receipts are chained and signed by the home site. A signature counts only if
+the signer may be home of that class, so the site abroad cannot write history for `sealed`, `homebound` or `silent`.
 
 **Authority.** A key in etcd bound to a lease names the home; an epoch number only grows. Receipts are appended in a
 transaction that checks both, so an old home cannot add any. The old home also stops when its lease runs out on
-its own clock. Copy destinations refuse older epochs.
+its own clock. Copy destinations and its own database refuse older epochs. A2 waits until it has seen no home for one second after the
+lease (3 s) ended, so that A1 can take the role back after a short loss of the witness.
 
 **Recovery.** (1) Wait for the lease to end, raise the epoch. (2) Tell copy destinations to refuse the old epoch. (3) Read the
 receipts, which can no longer change. (4) Fetch copies, open them in the country, compare with C and E. (5) Give every receipt
@@ -116,7 +118,8 @@ one state. (6) Sign the report, store it with the witness. (7) Open each class.
 | unreadable | a ciphertext matching E exists, but no allowed place has its key |
 | lost | no matching copy exists |
 
-If the recovering site may not open or serve a class under the policy, it refuses to, and the refusal is in the report.
+If the recovering site may not open or serve a class under the policy, it refuses to, and the refusal is in the report. A copy that fails
+its check does not hide a good one elsewhere. The report is stored abroad, so for `silent` it contains no numbers at all.
 
 A receipt can exist for a write whose client never got an answer. The report therefore says "witnessed", and a client
 proves its own acknowledgement with the signed answer it holds. Beyond the last receipt the report states a number: at most
@@ -124,7 +127,8 @@ this many further writes may have been acknowledged.
 
 **Border guard.** One module builds every message that leaves the country, from an allow-list of fields per class. The store
 abroad has a database constraint that rejects a body or record key for a class that is not `open`. Logs that leave carry only event codes and
-numbers. Independently, a scanner searches all traffic across the border and all files abroad for markers planted in the data.
+numbers, and nothing about `silent`. The log of a site abroad never contains what a client sent. Clients in the country do not send a
+forbidden body to a site abroad either, even when it is the only one left. Independently, a scanner searches all traffic across the border and all files abroad for markers planted in the data.
 
 ## Invariants
 
@@ -136,7 +140,7 @@ numbers. Independently, a scanner searches all traffic across the border and all
 | I4 | nothing forbidden abroad |
 | I5 | no acknowledgement by an old home after the new home opens |
 | I6 | a sealed write is acknowledged only if its key is already stored at the key site |
-| I7 | a read never returns an old or missing record without saying so, if the class has key tags |
+| I7 | a read never returns an old or missing record as if nothing were wrong; with key tags it names the record, without them it says "possibly" |
 
 ## Failure modes
 

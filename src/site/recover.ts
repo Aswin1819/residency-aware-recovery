@@ -4,7 +4,7 @@ import { mayServe, RULES, STREAMS, type Place, type Requirement, type Stream } f
 import { checkChain, GENESIS, type Batch, type Item } from '../core/receipts.ts';
 import { unnamedBound } from '../core/release.ts';
 import { countsOf, signReport, type Report, type ReportBody, type StreamReport } from '../core/report.ts';
-import { decrypt, type Plain } from '../core/seal.ts';
+import { commitment, decrypt, type Plain } from '../core/seal.ts';
 import type { Etcd } from '../infra/etcd.ts';
 import type { Pending } from './authority.ts';
 import { Lane, type LaneContext } from './lane.ts';
@@ -14,7 +14,7 @@ export interface Peers {
   fence(p: Place, epoch: number): Promise<Partial<Record<Stream, number>>>;
   copies(p: Place, stream: Stream, after: number, limit: number): Promise<Row[]>;
 }
-export interface RecoverContext extends LaneContext { broken: Set<string>; peers: Peers; pubs: Record<string, string>; deks: Map<string, Buffer>; copyPlaces: Place[]; oldNeeds: (stream: Stream) => Requirement[]; log: (code: string, n?: Record<string, number>) => void }
+export interface RecoverContext extends LaneContext { broken: Set<string>; peers: Peers; pubs: Record<string, string>; deks: Map<string, Buffer>; copyPlaces: Place[]; oldNeeds: (stream: Stream) => Requirement[]; log: (code: string, n?: Record<string, number>, detail?: string, local?: boolean) => void }
 
 export async function readReceipts(etcd: Etcd, stream: Stream, pubs: Record<string, string>): Promise<{ items: Map<number, Item>; head: { seq: number; hash: string; mod: number } }> {
   const kv = await etcd.get(`/head/${stream}`);
@@ -31,6 +31,8 @@ export function open(r: Row, deks: Map<string, Buffer>): Plain | null {
   if (!dek) return null;
   try { return decrypt(dek, r.stream, r.seq, r.kid!, r.ct!); } catch { return null; }
 }
+/** Does the readable form match the commitment stored next to it? */
+const intact = (r: Row, plain: Plain): boolean => commitment(r.stream, r.seq, plain).equals(r.c);
 const asCopy = (r: Row, plain: Plain | null): Copy => ({ ...(plain ? { plain } : {}), ...(r.ct ? { ct: r.ct } : {}), ...(r.kid ? { kid: r.kid } : {}) });
 
 export async function allRows(page: (after: number) => Promise<Row[]>): Promise<Map<number, Row>> {
@@ -59,21 +61,27 @@ export async function becomeHome(x: RecoverContext, pending: Pending | null): Pr
     const { items, head } = receipted ? await readReceipts(etcd, stream, x.pubs) : { items: new Map<number, Item>(), head: { seq: 0, hash: GENESIS, mod: 0 } };
     const held = await allRows((after) => store.rows(stream, after, 1000));
     const mine = await store.marks();
+    const stateOf = (seq: number, r: Row | undefined): State => {
+      if (r && x.broken.has('trust-copies')) return open(r, x.deks) ? 'kept' : 'unreadable';
+      return classify(stream, seq, items.get(seq)!, r ? [asCopy(r, open(r, x.deks))] : []);
+    };
     let missing = false;
-    for (let s = 1; s <= head.seq && !missing; s++) missing = !held.has(s);
+    for (let s = 1; s <= head.seq && !missing; s++) missing = stateOf(s, held.get(s)) !== 'kept';
     if (pending || missing) {
       for (const p of x.copyPlaces) {
         if (RULES[stream].abroad === 'nothing') continue;
-        for (const [seq, r] of await allRows((after) => x.peers.copies(p, stream, after, 500))) if (!held.has(seq)) held.set(seq, r);
+        for (const [seq, r] of await allRows((after) => x.peers.copies(p, stream, after, 500))) {
+          // A damaged row here must not hide a good one there.
+          if (!held.has(seq) || (seq <= head.seq && stateOf(seq, held.get(seq)) !== 'kept' && stateOf(seq, r) !== 'lost')) held.set(seq, r);
+        }
       }
     }
     const good: Row[] = [], states: [number, State][] = [], lost = new Map<string, number>();
     let end = head.seq;
     const accept = (r: Row, plain: Plain): void => { good.push({ ...r, key: plain.key, body: plain.body, blind: plain.blind }); };
     for (let seq = 1; seq <= head.seq; seq++) {
-      const r = held.get(seq), item = items.get(seq)!, plain = r ? open(r, x.deks) : null;
-      const state = classify(stream, seq, item, r ? [asCopy(r, plain)] : []);
-      if (state === 'kept') accept(r!, plain!);
+      const r = held.get(seq), item = items.get(seq)!, state = stateOf(seq, r);
+      if (state === 'kept') accept(r!, open(r!, x.deks)!);
       else if (item[2]) lost.set(item[2], seq);
       states.push([seq, state]);
     }
@@ -82,7 +90,7 @@ export async function becomeHome(x: RecoverContext, pending: Pending | null): Pr
     if (serve) {
       const beyond = [...held.keys()].filter((s) => s > head.seq).sort((a, b) => a - b);
       for (const seq of beyond) {
-        const r = held.get(seq)!, plain = open(r, x.deks);
+        const r = held.get(seq)!, opened = open(r, x.deks), plain = opened && intact(r, opened) ? opened : null;
         if (receipted && (seq !== end + 1 || !plain)) break;
         if (plain) { accept(r, plain); states.push([seq, 'kept']); end = seq; }
       }
@@ -100,13 +108,14 @@ export async function becomeHome(x: RecoverContext, pending: Pending | null): Pr
     }
     if (pending) {
       const old = x.oldNeeds(stream), reached = Object.fromEntries([['witness', head.seq], [place, mine[stream] ?? 0], ...x.copyPlaces.map((p) => [p, marks[p]?.[stream] ?? 0])]);
-      const bound = unnamedBound(end, old, reached), ranges = toRanges(states), lane = lanes.get(stream);
+      // The report is stored abroad. About a class without receipts it says only that nothing can be said.
+      const bound = receipted ? unnamedBound(end, old, reached) : null, ranges = receipted ? toRanges(states) : [], lane = lanes.get(stream);
       streams.push({
         stream, head: receipted ? (lane?.headNow() ?? { seq: head.seq, hash: head.hash }) : null, ranges, counts: countsOf(ranges), adopted,
         unnamedAtMost: bound, stranded: 0, opened: serve,
       });
     }
-    x.log('stream-ready', { index: STREAMS.indexOf(stream), kept: good.length, receipts: head.seq });
+    x.log('stream-ready', { index: STREAMS.indexOf(stream), kept: good.length, receipts: head.seq }, '', !receipted);
     x.failpoint(`recover-${stream}`);
   }));
   streams.sort((a, b) => STREAMS.indexOf(a.stream) - STREAMS.indexOf(b.stream));

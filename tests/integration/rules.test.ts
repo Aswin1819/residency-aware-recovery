@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { bodies } from '../../src/episode.ts';
 import { PORTS } from '../../src/infra/ports.ts';
+import { until } from '../../src/infra/proc.ts';
 import { Lab, post } from '../../src/lab.ts';
 import { violations } from '../../src/net/scanner.ts';
 import { sample } from '../../src/workload.ts';
@@ -39,6 +40,22 @@ test('backups follow the same rules as copies', async () => {
 test('only a known site can ask for copies, and nobody can ask in the name of another', async () => {
   for (const from of ['a2', 'b1', 'c1']) assert.equal((await post(lab.port('a1'), '/copies', { from, stream: 'homebound', after: 0, limit: 10 })).code, 401);
   assert.equal((await post(lab.port('b1'), '/fence', { from: 'a2', epoch: 99 })).code, 401);
+});
+test('a signed request counts only at the site it was sent to', async () => {
+  // What B1 could do with a request that A2 once sent it: pass it on to A1, which would answer A2 with plain bodies.
+  const ask = { stream: 'sealed', after: 0, limit: 10 };
+  assert.equal((await lab.postAs('a2', 'a1', '/copies', ask)).code, 200);
+  assert.equal((await lab.postAs('a2', 'a1', '/copies', ask, 'b1')).code, 401);
+});
+test('a site abroad writes nothing of a forbidden request to its log', async () => {
+  for (const body of [`${h1.body}\0`, 'CNRY-homebound-'.repeat(10_000)]) assert.equal((await post(lab.port('b1'), '/write', { stream: 'homebound', key: h1.key, body })).code, 400);
+});
+test('many large writes still reach every place', async () => {
+  const big = await Promise.all(Array.from({ length: 60 }, (_, i) => write('sealed', `big-${i}`, sample('sealed', i, 90_000).body)));
+  // Clients wait two seconds. Those served last may be told "unconfirmed", but nothing may be refused or get stuck.
+  assert.ok(big.every((r) => r.code === 200 || r.code === 504));
+  await until('every copy to arrive', 15_000, async () => { const l = (await lab.status('a1')).lanes.sealed!; return Object.values(l.marks).every((m) => m === l.committed); });
+  assert.equal((await write('sealed', 'after', 'x')).code, 200);
 });
 test('the database abroad rejects a readable row and any key', async () => {
   await assert.rejects(bodies(PORTS.pg.b1, `INSERT INTO journal (stream, seq, epoch, key, body, blind, ct, c) VALUES ('sealed', 999, 1, 'k', 'b', 'x', 'x', 'x')`), /abroad/);

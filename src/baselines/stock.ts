@@ -6,7 +6,7 @@ import pg from 'pg';
 import type { State } from '../core/classify.ts';
 import { STREAMS, type Stream } from '../core/policy.ts';
 import { decrypt, encrypt, newBlind } from '../core/seal.ts';
-import { overlap, summarize, type ClassResult, type EpisodeResult, type Scenario } from '../episode.ts';
+import { afterLoss, allOpen, overlap, summarize, type ClassResult, type EpisodeResult, type Scenario } from '../episode.ts';
 import { PgServer, pgUrl, prepare, template } from '../infra/pg.ts';
 import { PORTS } from '../infra/ports.ts';
 import { claim, killTree, release, sleep, until, wipe } from '../infra/proc.ts';
@@ -93,50 +93,54 @@ export async function runStock(name: DesignName, scenario: Scenario, clients = 4
     if (scenario === 'link-first' && at) { await net.cut(['a1', at]); await sleep(4000); }
 
     const cutAt = Date.now();
-    await net.isolate('a1');
-    const destroyed = (async (): Promise<void> => {
-      if (scenario === 'cut-off') return;
-      await killTree(...(await Promise.all([find('a1p').pid(), find('a1s').pid()])).filter((x) => x > 0));
-      await wipe(where.a1p);
-    })();
-    if (at) {
-      // Same patience as the lease of the system under study.
-      await sleep(DETECT_MS);
-      await find(at).promote();
-      active = pool(PORTS.pg[at], clients * STREAMS.length); home = at;
-      const key = d.encrypted ? await readFile(join(where.a2, 'key')).catch(() => null) : null;
-      if (d.encrypted && !key) canWrite = false;
-      else await until('writes at the new home', 15_000, async () => w.acked().some((a) => a.by === at));
-      await sleep(1500);
-    } else canWrite = false;
-    watching = false;
-    await Promise.all([w.stop(), inside.stop(), destroyed, fallback]);
-    w.journal.push(...inside.journal);
-
-    const readable = new Set<string>(), closed: Attempt[] = [];
-    let sealedCount: Partial<Record<Stream, number>> = {};
-    if (at) {
-      const rows = (await pool(PORTS.pg[at]).query<{ class: Stream; body: string | null; ct: Buffer | null }>('SELECT class, body, ct FROM records')).rows;
-      const key = d.encrypted ? await readFile(join(where.a2, 'key')).catch(() => null) : null;
-      for (const r of rows) {
-        if (r.body) readable.add(r.body);
-        else if (key && r.ct) readable.add(decrypt(key, r.class, 0, 'app', r.ct).body);
-        else sealedCount[r.class] = (sealedCount[r.class] ?? 0) + 1;
+    // Clients leave A1 at the same moment as in the system under study.
+    if (scenario !== 'cut-off') canWrite = false;
+    return await afterLoss(async () => {
+      await net.isolate('a1');
+      const destroyed = (async (): Promise<void> => {
+        if (scenario === 'cut-off') return;
+        await killTree(...(await Promise.all([find('a1p').pid(), find('a1s').pid()])).filter((x) => x > 0));
+        await wipe(where.a1p);
+      })();
+      if (at) {
+        // Same patience as the lease of the system under study.
+        await sleep(DETECT_MS);
+        await find(at).promote();
+        active = pool(PORTS.pg[at], clients * STREAMS.length); home = at;
+        const key = d.encrypted ? await readFile(join(where.a2, 'key')).catch(() => null) : null;
+        canWrite = !d.encrypted || key !== null;
+        if (canWrite) { await until('writes at the new home', 15_000, async () => w.acked().some((a) => a.by === at)); await allOpen(w, at, STREAMS); }
+        await sleep(1500);
       }
-    }
-    // Without the key nobody can tell which ciphertext belongs to which write. In order of commit, the first ones arrived.
-    for (const s of STREAMS) closed.push(...w.acked(s).toSorted((a, b) => a.done - b.done).slice(0, sealedCount[s] ?? 0));
-    const unreadable = new Set(closed.map((a) => a.body));
-    const judge = (a: Attempt): State => (readable.has(a.body) ? 'kept' : unreadable.has(a.body) ? 'unreadable' : 'lost');
-    const files = new Scanner();
-    if (d.encrypted) files.add(dek, 'key:app');
-    await files.directory(where.b1);
-    const hits = { ...(await net.stats()).hits };
-    for (const [k, v] of Object.entries(files.hits)) hits[k] = (hits[k] ?? 0) + v;
-    return {
-      classes: Object.fromEntries(STREAMS.map((s) => [s, summarize(s, w.journal, cutAt, at ?? '-', judge, null)])) as Record<Stream, ClassResult>,
-      violations: violations(hits), reportMs: null, doubleHome: at ? overlap(w, at) : 0, restarts: 0,
-    };
+      watching = false;
+      await Promise.all([w.stop(), inside.stop(), destroyed, fallback]);
+      w.journal.push(...inside.journal);
+
+      const readable = new Set<string>(), closed: Attempt[] = [];
+      let sealedCount: Partial<Record<Stream, number>> = {};
+      if (at) {
+        const rows = (await pool(PORTS.pg[at]).query<{ class: Stream; body: string | null; ct: Buffer | null }>('SELECT class, body, ct FROM records')).rows;
+        const key = d.encrypted ? await readFile(join(where.a2, 'key')).catch(() => null) : null;
+        for (const r of rows) {
+          if (r.body) readable.add(r.body);
+          else if (key && r.ct) readable.add(decrypt(key, r.class, 0, 'app', r.ct).body);
+          else sealedCount[r.class] = (sealedCount[r.class] ?? 0) + 1;
+        }
+      }
+      // Without the key nobody can tell which ciphertext belongs to which write. In order of commit, the first ones arrived.
+      for (const s of STREAMS) closed.push(...w.acked(s).toSorted((a, b) => a.done - b.done).slice(0, sealedCount[s] ?? 0));
+      const unreadable = new Set(closed.map((a) => a.body));
+      const judge = (a: Attempt): State => (readable.has(a.body) ? 'kept' : unreadable.has(a.body) ? 'unreadable' : 'lost');
+      const files = new Scanner();
+      if (d.encrypted) files.add(dek, 'key:app');
+      await files.directory(where.b1);
+      const hits = { ...(await net.stats()).hits };
+      for (const [k, v] of Object.entries(files.hits)) hits[k] = (hits[k] ?? 0) + v;
+      return {
+        classes: Object.fromEntries(STREAMS.map((s) => [s, summarize(s, w.journal, cutAt, at ?? '-', judge, null)])) as Record<Stream, ClassResult>,
+        violations: violations(hits), reportMs: null, doubleHome: at ? overlap(w, at) : 0, restarts: 0,
+      };
+    });
   } finally {
     watching = false;
     await killTree(...(await Promise.all(servers.map((s) => s.pid()))).filter((x) => x > 0));

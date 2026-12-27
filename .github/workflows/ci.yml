@@ -15,10 +15,18 @@ jobs:
           - node --test tests/integration/loss.test.ts
           - node --test tests/integration/rules.test.ts && node --test tests/failure/crash.test.ts
           - node --test tests/failure/cutoff.test.ts
-          - node --test tests/failure/ablation.test.ts
+          - node --test tests/failure/recovery.test.ts
+          - ABLATION='wait for' node --test tests/failure/ablation.test.ts
+          - ABLATION='compare every' node --test tests/failure/ablation.test.ts
+          - ABLATION='fence at' node --test tests/failure/ablation.test.ts
+          - ABLATION='border guard' node --test tests/failure/ablation.test.ts
+          - ABLATION='only codes' node --test tests/failure/ablation.test.ts
+          - ABLATION='lease measured' node --test tests/failure/ablation.test.ts
+          - ABLATION='new key' node --test tests/failure/ablation.test.ts
+          - ABLATION='key tags' node --test tests/failure/ablation.test.ts
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: ${{ matrix.part }}

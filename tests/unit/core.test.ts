@@ -94,6 +94,8 @@ test('a receipt chain with any change is refused', () => {
   const edited = structuredClone(c); edited[1]!.items[0]![0] = 'AAAA';
   assert.throws(() => checkChain('sealed', edited, head, pubs), /altered/);
   assert.throws(() => checkChain('sealed', c, head, { a1: newSigningKey().pub }), /altered/);
+  const abroad = newSigningKey(), b = makeBatch({ place: 'b1', key: createPrivateKey(abroad.priv) }, { stream: 'sealed', epoch: 1, from: 1, items: [['AAAA', null, null]], prev: GENESIS });
+  assert.throws(() => checkChain('sealed', [b], { seq: 1, hash: b.hash }, { ...pubs, b1: abroad.pub }), /may not be home/);
 });
 
 test('the report check finds unnamed, contradicted and forged claims', () => {

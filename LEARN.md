@@ -64,6 +64,11 @@ gives a loss bound, and a reason to refuse when it is used up.
 - **Sequence numbers are text until you say otherwise.** The PostgreSQL driver returns `bigint` as a string. The first end-to-end run reported every
   copy as lost because of that. The state "lost" was wrong although no error appeared. That is why the tests compare every state
   with the databases.
+- **A gap has to travel too.** Suppose recovery calls writes 101 to 104 lost. The next copy abroad then has to say "I go up to 104 and those four do not exist". Our first
+  version waited for rows that would never come, and the class refused every write for ever. Every report was correct, so no check of the reports noticed.
+  A test that asks "does every class take writes again?" did.
+- **Move the clients in every design at the same moment.** In our first comparison, the PostgreSQL designs went on writing to the dying region a little longer
+  than ours. That made them look worse than they are.
 - **A log line is a copy.** So is an error message, a backup, an index in a foreign region and a support ticket.
 
 ## 5. Exercises
@@ -73,7 +78,7 @@ Each lab run needs ports 4500-4599. Predict first, then run.
 1. Run `npm run demo T0`, then `T1`, then `T2`. Before each, write down what every class will show.
 2. In `policy.ts`, give `homebound` a tagged receipt. Which test fails? What has become better for readers, and what is now visible abroad?
 3. In `lane.ts`, remove the check `this.x.authority.valid()` from `release`. Run `node --test tests/failure/cutoff.test.ts`. Why is a check at the start of the request not enough?
-4. In `classify.ts`, return `'kept'` whenever a copy has a plain body, without comparing C. Which unit test fails, and which real accident does it stand for?
+4. In `classify.ts`, return `'kept'` whenever a copy has a plain body, without comparing C. Which unit test fails, and which real accident does it stand for? Then read the ablation "compare every copy with its receipt".
 5. Set the receipt budget to 20 in `demo.ts` (`new Lab({ topology, budgets: { receipt: 20 } })`). What does the column "at most unnamed" say, and is it reached?
 6. In `border.ts`, add `key: r.key` to the ciphertext branch. Three independent things should object. Which, and in what order?
 7. Set `borderMs` in `lab.ts` to 100. Predict the median latency of `homebound` and of `silent`.
@@ -104,7 +109,8 @@ for countries that have only one region.
 **Your receipts leave the country. Is a hash of personal data not personal data?** That is a legal question, and I do not claim an answer. Technically the hash includes 32 random bytes that never leave
 with it, so it cannot be guessed. It still reveals counts and timing, and with tags also which writes belong together. For classes where even that is too much there is `silent`, and its price is shown.
 
-**Why sign receipts?** The witness is abroad. It can delete or withhold, but it cannot invent a write or change one. A shortened chain is contradicted by any client's signed answer beyond its end.
+**Why sign receipts?** The witness is abroad. It can delete or withhold, but it cannot invent a write or change one. The site abroad does have a signing key, because it may be home of `open`. So a receipt
+also has to be signed by a site that may be home of its class. A review found that this check was missing in the first version. A shortened chain is contradicted by any client's signed answer beyond its end.
 
 **What if the witness and the clients both stay quiet about a missing end?** Then nobody knows. The report is complete relative to the head of the chain, and says which head.
 
@@ -122,8 +128,8 @@ and the network card is not covered. Receipted classes do not depend on this: th
 **What does a write cost?** One to two border round trips for receipted classes. The copy travels at the same time, so for `sealed` it costs nothing extra.
 That also means that for a class with a synchronous copy, the receipt adds proof but no durability.
 
-**How do you know that nothing leaked?** I do not know it in general. I planted markers in every body, record key and encryption key, and searched all traffic and all files abroad for them in five encodings. Compressed data
-would be missed.
+**How do you know that nothing leaked?** I do not know it in general. I planted markers in every body and record key, and searched all traffic across the border and all files abroad for them in several encodings. The encryption keys are searched for in all files abroad, and in traffic from the moment the test
+knows them, which is just after the start. Compressed data would be missed.
 
 **Could B1 ask A1 for plain data?** Requests between sites are signed, and the form of the answer depends on who asks. B1 gets what B1 may have. The test tries it.
 

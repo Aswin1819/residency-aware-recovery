@@ -56,7 +56,7 @@ Four example classes of data, by what may leave the country:
    the right one, or that something is missing.
 3. **Keys first.** A new key is used only after the key site has stored it.
 4. **One border guard** builds everything that leaves, from a list of allowed fields. The database abroad has a constraint of its own. An
-   independent scanner searches traffic and files abroad for planted markers.
+   independent scanner searches traffic and files abroad for planted markers. For `silent`, not even a count leaves.
 5. **One home.** An etcd lease and a growing epoch. Receipts of an old home fail, its copies are refused, and it stops by its own clock.
 6. **Honest reads.** After recovery a record can be `current`, `stale`, `lost` or `unknown`. It is never just "not found".
 7. **Refusal, not degradation.** If a required place is unreachable, the class that needs it is refused with a reason. The others go on.
@@ -74,6 +74,7 @@ _Not measured yet._
 - **`silent` cannot be proven.** Without a receipt, nobody can say what is missing.
 - **Receipts and tags reveal something:** how many writes happen and when, and with tags which writes concern the same record.
 - **The scanner finds planted markers** in plain, base64, hex and UTF-16 form. It would miss compressed or otherwise changed data.
+- **Sites are trusted to sign honestly.** The site abroad cannot forge receipts for classes it may not serve, but whoever holds a home site's signing key can.
 - **The key site is trusted.** Whoever holds it and the copies abroad can read `sealed`. Keys lie in PostgreSQL here, not in key hardware.
 - **One disaster at a time.** Losing A1 and A2 together loses everything that needs the country.
 - **After recovery there is less protection.** `homebound` then has one place left. Going back to A1 is not automated.

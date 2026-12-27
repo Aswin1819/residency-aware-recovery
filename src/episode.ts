@@ -1,7 +1,7 @@
 // One episode of the system: clients write, something breaks, and the outcome is judged from outside.
 import pg from 'pg';
 import { stateAt, type State } from './core/classify.ts';
-import { STREAMS, type Stream } from './core/policy.ts';
+import { mayServe, STREAMS, type Stream } from './core/policy.ts';
 import { checkReport, type Report } from './core/report.ts';
 import { siteSender } from './clients.ts';
 import { pgUrl } from './infra/pg.ts';
@@ -13,7 +13,7 @@ import { percentile, Workload, type Attempt } from './workload.ts';
 
 export type Scenario = 'sudden' | 'link-first' | 'cut-off';
 export interface ClassResult {
-  /** Writes that a client was told are saved, before the region was cut off. */
+  /** Writes that the old home acknowledged. Clients stop sending to it at the moment of the loss, in every design. */
   acked: number;
   /** Of those: the exact body is held by the new home / a ciphertext exists that nobody can open / neither. */
   kept: number; unreadable: number; lost: number;
@@ -26,6 +26,12 @@ export interface ClassResult {
   /** Milliseconds from the loss to the first acknowledged write at the new home. null: never opened. */
   reopened: number | null;
 }
+/** Something went wrong after the loss. That is a result about the design and not a spoiled run, so it is never repeated. */
+export class CheckFailed extends Error {}
+export const afterLoss = async <T>(work: () => Promise<T>): Promise<T> => { try { return await work(); } catch (e) { throw new CheckFailed(String(e), { cause: e }); } };
+/** Gives every class that may open some time to do so. A class that stays closed keeps `reopened: null`. */
+export const allOpen = async (w: Workload, home: string, streams: readonly Stream[]): Promise<void> => { await until('every class to open', 10_000, async () => streams.every((s) => w.acked(s).some((a) => a.by === home))).catch(() => undefined); };
+
 export interface EpisodeResult { classes: Record<Stream, ClassResult>; violations: Hits; reportMs: number | null; doubleHome: number; restarts: number }
 
 export async function bodies(port: number, sql: string): Promise<string[]> {
@@ -79,6 +85,8 @@ export interface EpisodeOptions extends LabOptions {
   clients?: number; seconds?: number;
   /** What goes wrong between normal work and the destruction of A1. */
   trouble?: (lab: Lab) => Promise<void>;
+  /** Something that happens while the new home is already working. */
+  after?: (lab: Lab) => Promise<void>;
 }
 /** Disasters often start small: the link to the place that holds the copies fails four seconds earlier. */
 export const linkFirst = async (lab: Lab): Promise<void> => { await lab.net.cut(['a1', lab.options.topology === 'T2' ? 'a2' : 'b1']); await sleep(4000); };
@@ -97,21 +105,26 @@ export async function runSystem(o: EpisodeOptions): Promise<SystemResult> {
     const w = new Workload(siteSender(() => port)).start(o.clients ?? 4);
     await sleep((o.seconds ?? 5) * 1000);
     await o.trouble?.(lab);
+    await lab.watchKeys().catch(() => undefined);
     const cutAt = Date.now();
-    const gone = lab.destroy('a1');
-    port = lab.port(lab.recoverySite);
-    const [report] = await Promise.all([lab.waitForReport(), gone]);
-    const reportMs = Date.parse(report.body.at) - cutAt;
-    await until('writes at the new home', 15_000, async () => w.acked().some((a) => a.by === lab.recoverySite));
-    await sleep(1500);
-    await w.stop();
-    const judge = await truth(lab, report.body.epoch), reading = await readBack(lab, w);
-    const say = (a: Attempt): State | null => stateAt(report.body.streams.find((s) => s.stream === a.stream)!.ranges, a.ack!.seq);
-    const found = checkReport(report, await lab.receipts(), lab.pubs, w.acked().map((a) => a.ack!));
-    return {
-      classes: Object.fromEntries(STREAMS.map((s) => [s, summarize(s, w.journal, cutAt, lab.recoverySite, judge, say)])) as Record<Stream, ClassResult>,
-      violations: violations(await lab.foreignHits()), reportMs, doubleHome: overlap(w, lab.recoverySite), restarts: lab.restarts, report, ...reading,
-      problems: found.filter((f) => f.problem !== 'unnamed').map((f) => `${f.stream}/${f.seq} ${f.problem}`),
-    };
+    return await afterLoss(async () => {
+      const gone = lab.destroy('a1');
+      port = lab.port(lab.recoverySite);
+      const [report] = await Promise.all([lab.waitForReport(), gone]);
+      const reportMs = Date.parse(report.body.at) - cutAt;
+      await until('writes at the new home', 15_000, async () => w.acked().some((a) => a.by === lab.recoverySite));
+      await allOpen(w, lab.recoverySite, STREAMS.filter((s) => mayServe(s, lab.recoverySite)));
+      await o.after?.(lab);
+      await sleep(1500);
+      await w.stop();
+      const judge = await truth(lab, report.body.epoch), reading = await readBack(lab, w);
+      const say = (a: Attempt): State | null => stateAt(report.body.streams.find((s) => s.stream === a.stream)!.ranges, a.ack!.seq);
+      const found = checkReport(report, await lab.receipts(), lab.pubs, w.acked().map((a) => a.ack!));
+      return {
+        classes: Object.fromEntries(STREAMS.map((s) => [s, summarize(s, w.journal, cutAt, lab.recoverySite, judge, say)])) as Record<Stream, ClassResult>,
+        violations: violations(await lab.foreignHits()), reportMs, doubleHome: overlap(w, lab.recoverySite), restarts: lab.restarts, report, ...reading,
+        problems: found.filter((f) => f.problem !== 'unnamed').map((f) => `${f.stream}/${f.seq} ${f.problem}`),
+      };
+    });
   } finally { await lab.down(); }
 }

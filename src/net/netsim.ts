@@ -87,4 +87,6 @@ createHttp((req, res) => {
     if (req.url === '/stats') out = { hits: scanner.hits, bytes } satisfies { hits: Hits; bytes: Record<string, number> };
     res.end(JSON.stringify(out));
   });
-}).listen(cfg.control, '127.0.0.1');
+}).listen(cfg.control, '127.0.0.1')
+  // Tests pause for longer than the default of five seconds between two commands.
+  .keepAliveTimeout = 120_000;

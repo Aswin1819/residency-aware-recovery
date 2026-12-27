@@ -13,7 +13,7 @@ import { Forbidden, fromWire, toWire, type Wire } from './border.ts';
 import type { SiteConfig } from './config.ts';
 import type { Keys, Lane } from './lane.ts';
 import { becomeHome, reconcile, type RecoverContext } from './recover.ts';
-import { Store } from './store.ts';
+import { fitting, Store } from './store.ts';
 
 const cfg = JSON.parse(process.env.SITE_CONFIG ?? '{}') as SiteConfig;
 const broken = new Set(cfg.broken);
@@ -23,14 +23,16 @@ const authority = new Authority(etcd, cfg.place, cfg.ttl, !broken.has('no-lease-
 const agent = new Agent({ keepAlive: true, maxSockets: 16 });
 const abroad = !mayServe('homebound', cfg.place);
 
-/** The local log may say anything. What leaves the country is only the code and numbers. */
-function log(code: string, numbers: Record<string, number> = {}, detail = ''): void {
-  appendFileSync(join(cfg.dir, 'site.log'), `${new Date().toISOString()} ${code} ${JSON.stringify(numbers)} ${detail}\n`);
-  if (cfg.place !== 'b1' && cfg.peers.b1) {
+/** At home the local log may say anything. What leaves the country, or is written abroad, is only the code and numbers. */
+function log(code: string, numbers: Record<string, number> = {}, detail = '', local = false): void {
+  appendFileSync(join(cfg.dir, 'site.log'), `${new Date().toISOString()} ${code} ${JSON.stringify(numbers)} ${abroad ? '' : detail}\n`);
+  if (!local && !abroad && cfg.peers.b1) {
     const safe = { code: /^[a-z-]{1,40}$/.test(code) ? code : 'other', numbers: Object.fromEntries(Object.entries(numbers).filter(([, v]) => Number.isFinite(v))) };
     void call('b1', '/log', broken.has('raw-logs') ? { ...safe, detail } : safe).catch(() => undefined);
   }
 }
+/** Even the fact that a write exists stays at home for a class without receipts. */
+const onlyHere = (s: Stream): boolean => RULES[s].receipt === 'none';
 process.on('uncaughtException', (e) => { log('crash', {}, String(e.stack)); process.exit(71); });
 
 const [fpName, fpHit] = (cfg.failpoint ?? '').split(':');
@@ -42,7 +44,7 @@ function call<T>(to: Place, path: string, body: unknown, ms = 1500): Promise<T> 
     const port = cfg.peers[to];
     if (!port) { bad(new Error(`no link to ${to}`)); return; }
     const text = JSON.stringify({ from: cfg.place, ...(body as object) });
-    const req = request({ host: '127.0.0.1', port, path, method: 'POST', agent, headers: { 'x-signature': signText(signer, path + text) }, signal: AbortSignal.timeout(ms) }, (res) => {
+    const req = request({ host: '127.0.0.1', port, path, method: 'POST', agent, headers: { 'x-signature': signText(signer, to + path + text) }, signal: AbortSignal.timeout(ms) }, (res) => {
       const parts: Buffer[] = [];
       res.on('data', (d: Buffer) => parts.push(d)).on('error', bad).on('end', () => {
         const text = Buffer.concat(parts).toString('utf8');
@@ -57,9 +59,12 @@ function call<T>(to: Place, path: string, body: unknown, ms = 1500): Promise<T> 
 // ---- keys ----
 const deks = new Map<string, Buffer>();
 let current: Keys | null = null;
+/** A home abroad has no real keys. It gets a stand-in that opens nothing. */
+const NO_KEY = 'none';
 async function loadKeys(): Promise<void> {
-  deks.clear();
   const all = await store.keys(), tag = all.find((k) => k.kid === 'tag');
+  // Nothing waits between these steps, so nobody sees the map half filled.
+  deks.clear();
   for (const k of all) if (k.kid !== 'tag') deks.set(k.kid, k.dek);
   const last = all.filter((k) => k.kid !== 'tag').at(-1);
   current = tag && last ? { kid: last.kid, dek: last.dek, tagKey: tag.dek } : null;
@@ -80,7 +85,7 @@ const newKid = (): string => `k${Date.now()}`;
 async function rotate(): Promise<string> { const kid = newKid(); await addKey(kid, randomBytes(32)); await loadKeys(); return kid; }
 
 // ---- home ----
-let lanes = new Map<Stream, Lane>(), report: Report | null = null, busy = false;
+let lanes = new Map<Stream, Lane>(), report: Report | null = null, busy = false, reconciling: Promise<unknown> = Promise.resolve();
 const ctx: RecoverContext = {
   place: cfg.place, topology: cfg.topology, budgets: cfg.budgets, store, etcd, authority, signer, pubs: cfg.pubs, deks, failpoint, log, broken,
   keys: () => { if (!current) throw new Error('no keys'); return current; },
@@ -104,7 +109,7 @@ async function takeOver(): Promise<boolean> {
     log('home-acquired', { epoch: authority.epoch });
     await loadKeys();
     if (!current && cfg.place === 'a1') { await addKey('tag', randomBytes(32)); await rotate(); }
-    if (!current) { deks.clear(); current = { kid: 'none', dek: randomBytes(32), tagKey: randomBytes(32) }; }
+    if (!current) { deks.clear(); current = { kid: NO_KEY, dek: randomBytes(32), tagKey: randomBytes(32) }; }
     const r = await becomeHome(ctx, got.pending);
     if (!authority.valid()) return false;
     const stored = r.report ? null : await etcd.get('/report-latest');
@@ -134,22 +139,26 @@ async function read(stream: Stream, key: string): Promise<Reply> {
   const gone = tagged ? lane.lostTags.get(keyTag(ctx.keys().tagKey, stream, key).toString('base64')) ?? 0 : 0;
   const about = report?.body.streams.find((s) => s.stream === stream);
   // Without key tags the site knows that writes are missing, but not which records they belonged to.
-  const maybe = !tagged && about !== undefined && (about.head === null || about.counts.lost + about.counts.unreadable > 0 || about.unnamedAtMost !== 0);
+  // The same holds for a site without the tag key, and for writes that were acknowledged without a receipt.
+  const canName = tagged && ctx.keys().kid !== NO_KEY;
+  const maybe = about !== undefined && (about.head === null || about.unnamedAtMost !== 0 || (!canName && about.counts.lost + about.counts.unreadable > 0));
   const certain = !maybe || (row !== null && row.epoch > (report?.body.previousEpoch ?? 0));
   if (row) return [200, { status: gone > row.seq ? 'stale' : certain ? 'current' : 'possibly_stale', seq: row.seq, body: row.body, ...(gone > row.seq ? { lostSeq: gone } : {}) }];
   return gone > 0 ? [410, { status: 'lost', lostSeq: gone }] : [404, { status: maybe ? 'unknown' : 'never_written' }];
 }
 
 /** PostgreSQL cannot store a NUL, and an insert that fails stops the whole site. */
+/** Small enough that one more record never makes a batch too large to arrive in time. */
+const MAX_BODY = 100_000;
 const text = (v: unknown, max: number): v is string => typeof v === 'string' && v.length <= max && !v.includes('\0');
 
 const routes: Record<string, (b: Req) => Promise<Reply>> = {
   '/write': async (b) => {
-    if (!STREAMS.includes(b.stream) || !text(b.key, 500) || !text(b.body, 1_000_000)) { log('write-invalid', {}, JSON.stringify(b).slice(0, 500)); return [400, { status: 'invalid' }]; }
+    if (!STREAMS.includes(b.stream) || !text(b.key, 500) || !text(b.body, MAX_BODY)) { log('write-invalid', {}, JSON.stringify(b).slice(0, 500), STREAMS.includes(b.stream) && onlyHere(b.stream)); return [400, { status: 'invalid' }]; }
     const lane = lanes.get(b.stream);
     if (!lane) return [503, { status: 'refused', why: authority.valid() && lanes.size > 0 ? 'policy' : 'not_home' }];
     const r = await lane.write(b.key, b.body);
-    if (r.status === 'refused') log('write-refused', { index: STREAMS.indexOf(b.stream) }, r.why);
+    if (r.status === 'refused') log('write-refused', { index: STREAMS.indexOf(b.stream) }, r.why, onlyHere(b.stream));
     return [r.status === 'acked' ? 200 : r.status === 'refused' ? 503 : 504, r];
   },
   '/read': (b) => read(b.stream, b.key),
@@ -164,7 +173,7 @@ const routes: Record<string, (b: Req) => Promise<Reply>> = {
   },
   '/fence': async (b) => { const known = broken.has('no-copy-fence') ? b.epoch : await store.fence(b.epoch); return known > b.epoch ? [409, { error: 'newer epoch' }] : [200, { marks: await store.marks() }]; },
   '/copies': async (b) => {
-    const rows = await store.rows(b.stream, b.after, Math.min(b.limit, 1000));
+    const rows = fitting(await store.rows(b.stream, b.after, Math.min(b.limit, 1000)));
     return [200, { rows: rows.map((r) => toWire(r, cfg.place, b.from!)) }];
   },
   '/key': async (b) => {
@@ -173,13 +182,18 @@ const routes: Record<string, (b: Req) => Promise<Reply>> = {
   },
   '/rotate': async () => [200, { kid: await rotate() }],
   '/reconcile': async (b) => {
-    if (!report || lanes.size === 0) return [409, { error: 'nothing to reconcile' }];
-    report = await reconcile(ctx, lanes, report, b.place);
-    return [200, report];
+    // One at a time, so that each report amends the one before it.
+    const mine = reconciling.catch(() => undefined).then(async (): Promise<Reply> => {
+      if (!report || lanes.size === 0) return [409, { error: 'nothing to reconcile' }];
+      report = await reconcile(ctx, lanes, report, b.place);
+      return [200, report];
+    });
+    reconciling = mine;
+    return mine;
   },
   // A backup is one more copy, so it passes the same guard.
   '/backup': async (b) => {
-    if (formFor(b.stream, cfg.place, b.to) === 'nothing') { log('backup-refused', { index: STREAMS.indexOf(b.stream) }); return [403, { status: 'refused', why: 'policy' }]; }
+    if (formFor(b.stream, cfg.place, b.to) === 'nothing') { log('backup-refused', { index: STREAMS.indexOf(b.stream) }, '', onlyHere(b.stream)); return [403, { status: 'refused', why: 'policy' }]; }
     const lines = (await store.rows(b.stream, 0, 100_000)).map((r) => JSON.stringify(toWire(r, cfg.place, b.to)));
     await call(b.to, '/store-backup', { stream: b.stream, body: lines.join('\n') });
     return [200, { rows: lines.length }];
@@ -188,7 +202,10 @@ const routes: Record<string, (b: Req) => Promise<Reply>> = {
   '/log': async (b) => { appendFileSync(join(cfg.dir, 'central.log'), `${b.from} ${b.code} ${JSON.stringify(b.numbers)} ${b.detail ?? ''}\n`); return [200, {}]; },
 };
 
-/** Routes only another site may call. A site proves which one it is, because the answer depends on where it goes. */
+/**
+ * Routes only another site may call. A site proves which one it is, because the answer depends on where it goes. The signature
+ * also covers the destination. Otherwise B1 could pass a request it got from A2 on to A1, and get the plain bodies meant for A2.
+ */
 const INTERNAL = new Set(['/copy', '/fence', '/copies', '/key', '/store-backup', '/log']);
 
 const server = createServer((req, res) => {
@@ -198,7 +215,7 @@ const server = createServer((req, res) => {
       let out: Reply;
       try {
         const url = req.url ?? '', route = routes[url], text = Buffer.concat(parts).toString('utf8') || '{}', body = JSON.parse(text) as Req;
-        const known = !INTERNAL.has(url) || checkText(cfg.pubs[body.from ?? ''] ?? '', url + text, String(req.headers['x-signature'] ?? ''));
+        const known = !INTERNAL.has(url) || checkText(cfg.pubs[body.from ?? ''] ?? '', cfg.place + url + text, String(req.headers['x-signature'] ?? ''));
         out = !route ? [404, { error: 'no such route' }] : known ? await route(body) : [401, { error: 'unknown site' }];
       } catch (e) {
         const forbidden = e instanceof Forbidden;
