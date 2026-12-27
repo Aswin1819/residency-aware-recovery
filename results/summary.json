@@ -1,0 +1,2354 @@
+{
+ "machine": {
+  "cpu": "AMD Ryzen 7 250 w/ Radeon 780M Graphics",
+  "logicalCores": 16,
+  "memoryGb": 14.7,
+  "os": "win32 10.0.26300",
+  "node": "v24.15.0"
+ },
+ "measured": {
+  "compare": {
+   "first": "2026-12-27T14:06:05.333Z",
+   "last": "2026-12-27T15:15:10.322Z",
+   "runs": 51,
+   "spoiled": 1,
+   "failed": []
+  },
+  "budget": {
+   "first": "2026-12-27T15:15:40.017Z",
+   "last": "2026-12-27T15:26:57.077Z",
+   "runs": 24,
+   "spoiled": 1,
+   "failed": []
+  },
+  "cutoff": {
+   "first": "2026-12-27T15:27:25.363Z",
+   "last": "2026-12-27T15:32:07.074Z",
+   "runs": 15,
+   "spoiled": 0,
+   "failed": []
+  },
+  "crash": {
+   "first": "2026-12-27T15:32:37.012Z",
+   "last": "2026-12-27T15:42:26.998Z",
+   "runs": 22,
+   "spoiled": 0,
+   "failed": []
+  },
+  "ablation": {
+   "first": "2026-12-27T15:42:58.687Z",
+   "last": "2026-12-27T15:51:04.514Z",
+   "runs": 18,
+   "spoiled": 0,
+   "failed": []
+  }
+ },
+ "compare": [
+  {
+   "scenario": "sudden",
+   "design": "one-region",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 1538,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 1538,
+     "lostPerRun": [
+      417,
+      607
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      19
+     ],
+     "p99": [
+      46,
+      155
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "sealed": {
+     "acked": 1536,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 1536,
+     "lostPerRun": [
+      418,
+      610
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      19
+     ],
+     "p99": [
+      46,
+      144
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "homebound": {
+     "acked": 1527,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 1527,
+     "lostPerRun": [
+      420,
+      609
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      19
+     ],
+     "p99": [
+      45,
+      156
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "silent": {
+     "acked": 1539,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 1539,
+     "lostPerRun": [
+      417,
+      614
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      18
+     ],
+     "p99": [
+      46,
+      156
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    }
+   }
+  },
+  {
+   "scenario": "sudden",
+   "design": "async-abroad",
+   "runs": 3,
+   "violations": 39670,
+   "forbiddenKinds": [
+    "body:homebound",
+    "body:sealed",
+    "body:silent",
+    "subject:homebound",
+    "subject:sealed",
+    "subject:silent"
+   ],
+   "classes": {
+    "open": {
+     "acked": 1843,
+     "kept": 1827,
+     "unreadable": 0,
+     "lost": 16,
+     "lostPerRun": [
+      4,
+      8
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      30,
+      115
+     ],
+     "reopenedMs": [
+      3302,
+      3364
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 1837,
+     "kept": 1821,
+     "unreadable": 0,
+     "lost": 16,
+     "lostPerRun": [
+      4,
+      8
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      30,
+      117
+     ],
+     "reopenedMs": [
+      3303,
+      3364
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 1842,
+     "kept": 1826,
+     "unreadable": 0,
+     "lost": 16,
+     "lostPerRun": [
+      4,
+      8
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      19,
+      117
+     ],
+     "reopenedMs": [
+      3301,
+      3363
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 1831,
+     "kept": 1815,
+     "unreadable": 0,
+     "lost": 16,
+     "lostPerRun": [
+      4,
+      8
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      19,
+      117
+     ],
+     "reopenedMs": [
+      3302,
+      3362
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "sudden",
+   "design": "async-abroad-encrypted",
+   "runs": 3,
+   "violations": 12514,
+   "forbiddenKinds": [
+    "ciphertext:homebound",
+    "ciphertext:silent"
+   ],
+   "classes": {
+    "open": {
+     "acked": 1817,
+     "kept": 0,
+     "unreadable": 1797,
+     "lost": 20,
+     "lostPerRun": [
+      4,
+      8
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      21,
+      123
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "sealed": {
+     "acked": 1811,
+     "kept": 0,
+     "unreadable": 1791,
+     "lost": 20,
+     "lostPerRun": [
+      4,
+      8
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      21,
+      124
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "homebound": {
+     "acked": 1809,
+     "kept": 0,
+     "unreadable": 1789,
+     "lost": 20,
+     "lostPerRun": [
+      4,
+      8
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      2,
+      2
+     ],
+     "p99": [
+      21,
+      124
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "silent": {
+     "acked": 1813,
+     "kept": 0,
+     "unreadable": 1793,
+     "lost": 20,
+     "lostPerRun": [
+      4,
+      8
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      21,
+      124
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    }
+   }
+  },
+  {
+   "scenario": "sudden",
+   "design": "sync-abroad-key-at-home",
+   "runs": 3,
+   "violations": 6652,
+   "forbiddenKinds": [
+    "ciphertext:homebound",
+    "ciphertext:silent"
+   ],
+   "classes": {
+    "open": {
+     "acked": 439,
+     "kept": 439,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      92,
+      107
+     ],
+     "p99": [
+      222,
+      320
+     ],
+     "reopenedMs": [
+      3316,
+      3741
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 443,
+     "kept": 443,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      92,
+      107
+     ],
+     "p99": [
+      187,
+      237
+     ],
+     "reopenedMs": [
+      3316,
+      3669
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 443,
+     "kept": 443,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      92,
+      107
+     ],
+     "p99": [
+      173,
+      235
+     ],
+     "reopenedMs": [
+      3315,
+      3669
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 441,
+     "kept": 441,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      92,
+      107
+     ],
+     "p99": [
+      183,
+      287
+     ],
+     "reopenedMs": [
+      3317,
+      3668
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "sudden",
+   "design": "second-region",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 889,
+     "kept": 889,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 9,
+     "p50": [
+      31,
+      44
+     ],
+     "p99": [
+      140,
+      186
+     ],
+     "reopenedMs": [
+      3233,
+      3437
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 893,
+     "kept": 893,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 9,
+     "p50": [
+      31,
+      33
+     ],
+     "p99": [
+      119,
+      183
+     ],
+     "reopenedMs": [
+      3233,
+      3438
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 891,
+     "kept": 891,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 11,
+     "p50": [
+      31,
+      44
+     ],
+     "p99": [
+      97,
+      198
+     ],
+     "reopenedMs": [
+      3235,
+      3441
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 886,
+     "kept": 886,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 8,
+     "p50": [
+      31,
+      44
+     ],
+     "p99": [
+      127,
+      213
+     ],
+     "reopenedMs": [
+      3232,
+      3439
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "sudden",
+   "design": "second-region-fallback",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 877,
+     "kept": 877,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 2,
+     "p50": [
+      31,
+      33
+     ],
+     "p99": [
+      76,
+      183
+     ],
+     "reopenedMs": [
+      3411,
+      3500
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 876,
+     "kept": 876,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 4,
+     "p50": [
+      31,
+      33
+     ],
+     "p99": [
+      89,
+      183
+     ],
+     "reopenedMs": [
+      3415,
+      3500
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 872,
+     "kept": 872,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 3,
+     "p50": [
+      31,
+      33
+     ],
+     "p99": [
+      148,
+      192
+     ],
+     "reopenedMs": [
+      3413,
+      3466
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 876,
+     "kept": 876,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 2,
+     "p50": [
+      31,
+      32
+     ],
+     "p99": [
+      75,
+      184
+     ],
+     "reopenedMs": [
+      3414,
+      3500
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "sudden",
+   "design": "T0",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 282,
+     "kept": 282,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      154,
+      176
+     ],
+     "p99": [
+      311,
+      381
+     ],
+     "reopenedMs": [
+      7941,
+      9150
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 278,
+     "kept": 0,
+     "unreadable": 278,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 278,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      156,
+      175
+     ],
+     "p99": [
+      311,
+      384
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "homebound": {
+     "acked": 292,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 292,
+     "lostPerRun": [
+      92,
+      104
+     ],
+     "named": 292,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      155,
+      181
+     ],
+     "p99": [
+      273,
+      349
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "silent": {
+     "acked": 1749,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 1749,
+     "lostPerRun": [
+      561,
+      625
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      4,
+      6
+     ],
+     "p99": [
+      60,
+      140
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    }
+   }
+  },
+  {
+   "scenario": "sudden",
+   "design": "T1",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 296,
+     "kept": 296,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 9,
+     "p50": [
+      157,
+      169
+     ],
+     "p99": [
+      263,
+      390
+     ],
+     "reopenedMs": [
+      9811,
+      10897
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 295,
+     "kept": 295,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 9,
+     "p50": [
+      156,
+      167
+     ],
+     "p99": [
+      242,
+      471
+     ],
+     "reopenedMs": [
+      9795,
+      10899
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 299,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 299,
+     "lostPerRun": [
+      97,
+      101
+     ],
+     "named": 299,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 11,
+     "p50": [
+      157,
+      170
+     ],
+     "p99": [
+      237,
+      272
+     ],
+     "reopenedMs": [
+      9796,
+      10937
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 1807,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 1807,
+     "lostPerRun": [
+      584,
+      617
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      5,
+      7
+     ],
+     "p99": [
+      52,
+      74
+     ],
+     "reopenedMs": [
+      9607,
+      10777
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "sudden",
+   "design": "T2",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 312,
+     "kept": 312,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 9,
+     "p50": [
+      154,
+      161
+     ],
+     "p99": [
+      203,
+      379
+     ],
+     "reopenedMs": [
+      9441,
+      11680
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 305,
+     "kept": 305,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      156,
+      161
+     ],
+     "p99": [
+      255,
+      279
+     ],
+     "reopenedMs": [
+      9438,
+      11636
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 309,
+     "kept": 309,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 11,
+     "p50": [
+      156,
+      162
+     ],
+     "p99": [
+      253,
+      302
+     ],
+     "reopenedMs": [
+      9439,
+      11634
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 762,
+     "kept": 762,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 6,
+     "p50": [
+      48,
+      53
+     ],
+     "p99": [
+      107,
+      161
+     ],
+     "reopenedMs": [
+      9253,
+      11649
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "link-first",
+   "design": "async-abroad",
+   "runs": 3,
+   "violations": 45574,
+   "forbiddenKinds": [
+    "body:homebound",
+    "body:sealed",
+    "body:silent",
+    "subject:homebound",
+    "subject:sealed",
+    "subject:silent"
+   ],
+   "classes": {
+    "open": {
+     "acked": 2818,
+     "kept": 1778,
+     "unreadable": 0,
+     "lost": 1040,
+     "lostPerRun": [
+      320,
+      372
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      51,
+      113
+     ],
+     "reopenedMs": [
+      3421,
+      3892
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 2808,
+     "kept": 1768,
+     "unreadable": 0,
+     "lost": 1040,
+     "lostPerRun": [
+      320,
+      372
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      51,
+      113
+     ],
+     "reopenedMs": [
+      3436,
+      3887
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 2818,
+     "kept": 1778,
+     "unreadable": 0,
+     "lost": 1040,
+     "lostPerRun": [
+      320,
+      372
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      2,
+      2
+     ],
+     "p99": [
+      51,
+      113
+     ],
+     "reopenedMs": [
+      3419,
+      3888
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 2807,
+     "kept": 1767,
+     "unreadable": 0,
+     "lost": 1040,
+     "lostPerRun": [
+      320,
+      372
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      51,
+      113
+     ],
+     "reopenedMs": [
+      3425,
+      3890
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "link-first",
+   "design": "async-abroad-encrypted",
+   "runs": 3,
+   "violations": 14711,
+   "forbiddenKinds": [
+    "ciphertext:homebound",
+    "ciphertext:silent"
+   ],
+   "classes": {
+    "open": {
+     "acked": 2973,
+     "kept": 0,
+     "unreadable": 1822,
+     "lost": 1151,
+     "lostPerRun": [
+      320,
+      503
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      2,
+      2
+     ],
+     "p99": [
+      49,
+      99
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "sealed": {
+     "acked": 2976,
+     "kept": 0,
+     "unreadable": 1827,
+     "lost": 1149,
+     "lostPerRun": [
+      320,
+      501
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      48,
+      99
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "homebound": {
+     "acked": 2972,
+     "kept": 0,
+     "unreadable": 1823,
+     "lost": 1149,
+     "lostPerRun": [
+      320,
+      501
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      1,
+      2
+     ],
+     "p99": [
+      49,
+      98
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "silent": {
+     "acked": 2976,
+     "kept": 0,
+     "unreadable": 1825,
+     "lost": 1151,
+     "lostPerRun": [
+      320,
+      503
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      2,
+      2
+     ],
+     "p99": [
+      49,
+      98
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    }
+   }
+  },
+  {
+   "scenario": "link-first",
+   "design": "sync-abroad-key-at-home",
+   "runs": 3,
+   "violations": 6989,
+   "forbiddenKinds": [
+    "ciphertext:homebound",
+    "ciphertext:silent"
+   ],
+   "classes": {
+    "open": {
+     "acked": 419,
+     "kept": 419,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 24,
+     "p50": [
+      92,
+      112
+     ],
+     "p99": [
+      212,
+      301
+     ],
+     "reopenedMs": [
+      3278,
+      3441
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 420,
+     "kept": 420,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 24,
+     "p50": [
+      91,
+      112
+     ],
+     "p99": [
+      237,
+      253
+     ],
+     "reopenedMs": [
+      3293,
+      3441
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 423,
+     "kept": 423,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 24,
+     "p50": [
+      91,
+      112
+     ],
+     "p99": [
+      211,
+      240
+     ],
+     "reopenedMs": [
+      3253,
+      3439
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 419,
+     "kept": 419,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 24,
+     "p50": [
+      92,
+      112
+     ],
+     "p99": [
+      237,
+      269
+     ],
+     "reopenedMs": [
+      3254,
+      3443
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "link-first",
+   "design": "second-region",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 810,
+     "kept": 810,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 24,
+     "p50": [
+      45,
+      48
+     ],
+     "p99": [
+      98,
+      149
+     ],
+     "reopenedMs": [
+      3280,
+      3361
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 815,
+     "kept": 815,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 24,
+     "p50": [
+      45,
+      48
+     ],
+     "p99": [
+      84,
+      127
+     ],
+     "reopenedMs": [
+      3268,
+      3361
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 812,
+     "kept": 812,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 24,
+     "p50": [
+      45,
+      48
+     ],
+     "p99": [
+      104,
+      135
+     ],
+     "reopenedMs": [
+      3267,
+      3360
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 812,
+     "kept": 812,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 24,
+     "p50": [
+      45,
+      48
+     ],
+     "p99": [
+      88,
+      123
+     ],
+     "reopenedMs": [
+      3279,
+      3366
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "link-first",
+   "design": "second-region-fallback",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 1121,
+     "kept": 933,
+     "unreadable": 0,
+     "lost": 188,
+     "lostPerRun": [
+      52,
+      80
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      31,
+      33
+     ],
+     "p99": [
+      1219,
+      1261
+     ],
+     "reopenedMs": [
+      3334,
+      3478
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 1127,
+     "kept": 939,
+     "unreadable": 0,
+     "lost": 188,
+     "lostPerRun": [
+      52,
+      80
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      31,
+      32
+     ],
+     "p99": [
+      1217,
+      1289
+     ],
+     "reopenedMs": [
+      3354,
+      3522
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 1127,
+     "kept": 939,
+     "unreadable": 0,
+     "lost": 188,
+     "lostPerRun": [
+      52,
+      80
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      31,
+      32
+     ],
+     "p99": [
+      1218,
+      1288
+     ],
+     "reopenedMs": [
+      3334,
+      3482
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 1122,
+     "kept": 934,
+     "unreadable": 0,
+     "lost": 188,
+     "lostPerRun": [
+      52,
+      80
+     ],
+     "named": null,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      31,
+      32
+     ],
+     "p99": [
+      1219,
+      1250
+     ],
+     "reopenedMs": [
+      3339,
+      3484
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "link-first",
+   "design": "T0",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 281,
+     "kept": 281,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 231,
+     "unconfirmed": 12,
+     "p50": [
+      162,
+      177
+     ],
+     "p99": [
+      269,
+      384
+     ],
+     "reopenedMs": [
+      9339,
+      10407
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 279,
+     "kept": 0,
+     "unreadable": 279,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 279,
+     "wrong": 0,
+     "refused": 229,
+     "unconfirmed": 12,
+     "p50": [
+      163,
+      190
+     ],
+     "p99": [
+      270,
+      440
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "homebound": {
+     "acked": 518,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 518,
+     "lostPerRun": [
+      172,
+      173
+     ],
+     "named": 518,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 12,
+     "p50": [
+      163,
+      177
+     ],
+     "p99": [
+      258,
+      411
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    },
+    "silent": {
+     "acked": 3099,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 3099,
+     "lostPerRun": [
+      1004,
+      1060
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      4,
+      5
+     ],
+     "p99": [
+      43,
+      107
+     ],
+     "reopenedMs": null,
+     "reopenedRuns": 0
+    }
+   }
+  },
+  {
+   "scenario": "link-first",
+   "design": "T1",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 304,
+     "kept": 304,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 227,
+     "unconfirmed": 12,
+     "p50": [
+      156,
+      164
+     ],
+     "p99": [
+      217,
+      283
+     ],
+     "reopenedMs": [
+      9324,
+      10210
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 301,
+     "kept": 301,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 219,
+     "unconfirmed": 12,
+     "p50": [
+      158,
+      162
+     ],
+     "p99": [
+      261,
+      438
+     ],
+     "reopenedMs": [
+      9326,
+      10241
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 561,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 561,
+     "lostPerRun": [
+      184,
+      189
+     ],
+     "named": 561,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 8,
+     "p50": [
+      156,
+      162
+     ],
+     "p99": [
+      207,
+      243
+     ],
+     "reopenedMs": [
+      9279,
+      10212
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 3324,
+     "kept": 0,
+     "unreadable": 0,
+     "lost": 3324,
+     "lostPerRun": [
+      1062,
+      1134
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 0,
+     "p50": [
+      4,
+      5
+     ],
+     "p99": [
+      15,
+      42
+     ],
+     "reopenedMs": [
+      9162,
+      10069
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  },
+  {
+   "scenario": "link-first",
+   "design": "T2",
+   "runs": 3,
+   "violations": 0,
+   "forbiddenKinds": [],
+   "classes": {
+    "open": {
+     "acked": 560,
+     "kept": 560,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 11,
+     "p50": [
+      154,
+      161
+     ],
+     "p99": [
+      206,
+      337
+     ],
+     "reopenedMs": [
+      8998,
+      11515
+     ],
+     "reopenedRuns": 3
+    },
+    "sealed": {
+     "acked": 563,
+     "kept": 563,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 0,
+     "unconfirmed": 11,
+     "p50": [
+      155,
+      161
+     ],
+     "p99": [
+      248,
+      321
+     ],
+     "reopenedMs": [
+      8999,
+      11561
+     ],
+     "reopenedRuns": 3
+    },
+    "homebound": {
+     "acked": 318,
+     "kept": 318,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 218,
+     "unconfirmed": 12,
+     "p50": [
+      155,
+      161
+     ],
+     "p99": [
+      206,
+      306
+     ],
+     "reopenedMs": [
+      9043,
+      11516
+     ],
+     "reopenedRuns": 3
+    },
+    "silent": {
+     "acked": 695,
+     "kept": 695,
+     "unreadable": 0,
+     "lost": 0,
+     "lostPerRun": [
+      0,
+      0
+     ],
+     "named": 0,
+     "wrong": 0,
+     "refused": 226,
+     "unconfirmed": 12,
+     "p50": [
+      54,
+      64
+     ],
+     "p99": [
+      112,
+      207
+     ],
+     "reopenedMs": [
+      8773,
+      11387
+     ],
+     "reopenedRuns": 3
+    }
+   }
+  }
+ ],
+ "budget": [
+  {
+   "scenario": "sudden",
+   "budget": "0",
+   "runs": 3,
+   "p50": [
+    161,
+    171
+   ],
+   "p99": [
+    224,
+    273
+   ],
+   "acked": [
+    97,
+    101
+   ],
+   "refused": [
+    0,
+    0
+   ],
+   "unnamed": [
+    0,
+    0
+   ],
+   "stated": 0
+  },
+  {
+   "scenario": "sudden",
+   "budget": "20",
+   "runs": 3,
+   "p50": [
+    5,
+    8
+   ],
+   "p99": [
+    49,
+    156
+   ],
+   "acked": [
+    516,
+    560
+   ],
+   "refused": [
+    0,
+    0
+   ],
+   "unnamed": [
+    5,
+    15
+   ],
+   "stated": 20
+  },
+  {
+   "scenario": "sudden",
+   "budget": "100",
+   "runs": 3,
+   "p50": [
+    5,
+    7
+   ],
+   "p99": [
+    52,
+    93
+   ],
+   "acked": [
+    560,
+    595
+   ],
+   "refused": [
+    0,
+    0
+   ],
+   "unnamed": [
+    16,
+    16
+   ],
+   "stated": 100
+  },
+  {
+   "scenario": "sudden",
+   "budget": "none",
+   "runs": 3,
+   "p50": [
+    5,
+    7
+   ],
+   "p99": [
+    61,
+    207
+   ],
+   "acked": [
+    529,
+    606
+   ],
+   "refused": [
+    0,
+    0
+   ],
+   "unnamed": [
+    12,
+    17
+   ],
+   "stated": null
+  },
+  {
+   "scenario": "witness-first",
+   "budget": "0",
+   "runs": 3,
+   "p50": [
+    162,
+    172
+   ],
+   "p99": [
+    228,
+    257
+   ],
+   "acked": [
+    100,
+    101
+   ],
+   "refused": [
+    1,
+    4
+   ],
+   "unnamed": [
+    0,
+    0
+   ],
+   "stated": 0
+  },
+  {
+   "scenario": "witness-first",
+   "budget": "20",
+   "runs": 3,
+   "p50": [
+    5,
+    6
+   ],
+   "p99": [
+    47,
+    68
+   ],
+   "acked": [
+    549,
+    576
+   ],
+   "refused": [
+    0,
+    0
+   ],
+   "unnamed": [
+    7,
+    20
+   ],
+   "stated": 20
+  },
+  {
+   "scenario": "witness-first",
+   "budget": "100",
+   "runs": 3,
+   "p50": [
+    4,
+    6
+   ],
+   "p99": [
+    41,
+    52
+   ],
+   "acked": [
+    652,
+    704
+   ],
+   "refused": [
+    0,
+    0
+   ],
+   "unnamed": [
+    88,
+    100
+   ],
+   "stated": 100
+  },
+  {
+   "scenario": "witness-first",
+   "budget": "none",
+   "runs": 3,
+   "p50": [
+    5,
+    5
+   ],
+   "p99": [
+    10,
+    52
+   ],
+   "acked": [
+    727,
+    902
+   ],
+   "refused": [
+    0,
+    0
+   ],
+   "unnamed": [
+    176,
+    280
+   ],
+   "stated": null
+  }
+ ],
+ "cutoff": [
+  {
+   "design": "async-abroad",
+   "runs": 3,
+   "doubleHome": [
+    193,
+    198
+   ],
+   "homeboundLostFirst": null,
+   "homeboundLostAfterReturn": null,
+   "silentStillMissing": null
+  },
+  {
+   "design": "second-region",
+   "runs": 3,
+   "doubleHome": [
+    0,
+    0
+   ],
+   "homeboundLostFirst": null,
+   "homeboundLostAfterReturn": null,
+   "silentStillMissing": null
+  },
+  {
+   "design": "second-region-fallback",
+   "runs": 3,
+   "doubleHome": [
+    200,
+    231
+   ],
+   "homeboundLostFirst": null,
+   "homeboundLostAfterReturn": null,
+   "silentStillMissing": null
+  },
+  {
+   "design": "T1",
+   "runs": 3,
+   "doubleHome": [
+    0,
+    0
+   ],
+   "homeboundLostFirst": [
+    81,
+    84
+   ],
+   "homeboundLostAfterReturn": [
+    0,
+    0
+   ],
+   "silentStillMissing": [
+    567,
+    629
+   ]
+  },
+  {
+   "design": "T2",
+   "runs": 3,
+   "doubleHome": [
+    0,
+    0
+   ],
+   "homeboundLostFirst": [
+    0,
+    0
+   ],
+   "homeboundLostAfterReturn": [
+    0,
+    0
+   ],
+   "silentStillMissing": [
+    0,
+    0
+   ]
+  }
+ ],
+ "crash": {
+  "cases": 22,
+  "acked": 3378,
+  "harm": {
+   "unnamed": 0,
+   "wrong": 0,
+   "problems": 0,
+   "misleadingReads": 0,
+   "doubleHome": 0,
+   "violations": 0,
+   "sealedLost": 0
+  }
+ },
+ "safeguards": [
+  {
+   "name": "wait for the receipt before answering",
+   "on": 0,
+   "off": 179
+  },
+  {
+   "name": "wait for the copy before answering",
+   "on": 0,
+   "off": 83
+  },
+  {
+   "name": "compare every copy with its receipt",
+   "on": 0,
+   "off": 2
+  },
+  {
+   "name": "fence at the place that receives copies",
+   "on": 0,
+   "off": 40
+  },
+  {
+   "name": "border guard and the constraint abroad",
+   "on": 0,
+   "off": 691
+  },
+  {
+   "name": "only codes and numbers in logs sent abroad",
+   "on": 0,
+   "off": 20
+  },
+  {
+   "name": "lease measured on the home's own clock",
+   "on": 0,
+   "off": 87
+  },
+  {
+   "name": "new key stored at the key site before use",
+   "on": 0,
+   "off": 44
+  },
+  {
+   "name": "key tags of lost writes",
+   "on": 0,
+   "off": 127
+  }
+ ]
+}

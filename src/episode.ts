@@ -7,7 +7,7 @@ import { siteSender } from './clients.ts';
 import { pgUrl } from './infra/pg.ts';
 import { PORTS } from './infra/ports.ts';
 import { sleep, until } from './infra/proc.ts';
-import { Lab, post, type LabOptions } from './lab.ts';
+import { Lab, post, type LabOptions, type Network } from './lab.ts';
 import { violations, type Hits } from './net/scanner.ts';
 import { percentile, Workload, type Attempt } from './workload.ts';
 
@@ -28,7 +28,13 @@ export interface ClassResult {
 }
 /** Something went wrong after the loss. That is a result about the design and not a spoiled run, so it is never repeated. */
 export class CheckFailed extends Error {}
-export const afterLoss = async <T>(work: () => Promise<T>): Promise<T> => { try { return await work(); } catch (e) { throw new CheckFailed(String(e), { cause: e }); } };
+export async function afterLoss<T>(net: Network, work: () => Promise<T>): Promise<T> {
+  try {
+    const r = await work();
+    if (net.died) throw new Error(net.died);
+    return r;
+  } catch (e) { throw net.died ? new Error(net.died) : new CheckFailed(String(e), { cause: e }); }
+}
 /** Gives every class that may open some time to do so. A class that stays closed keeps `reopened: null`. */
 export const allOpen = async (w: Workload, home: string, streams: readonly Stream[]): Promise<void> => { await until('every class to open', 10_000, async () => streams.every((s) => w.acked(s).some((a) => a.by === home))).catch(() => undefined); };
 
@@ -107,7 +113,7 @@ export async function runSystem(o: EpisodeOptions): Promise<SystemResult> {
     await o.trouble?.(lab);
     await lab.watchKeys().catch(() => undefined);
     const cutAt = Date.now();
-    return await afterLoss(async () => {
+    return await afterLoss(lab.net, async () => {
       const gone = lab.destroy('a1');
       port = lab.port(lab.recoverySite);
       const [report] = await Promise.all([lab.waitForReport(), gone]);

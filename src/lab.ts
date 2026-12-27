@@ -37,9 +37,13 @@ export function post<T = Record<string, unknown>>(port: number, path: string, bo
 /** The simulated network, shared by the system and the baselines. */
 export class Network {
   private child: ChildProcess | null = null;
+  /** Set when the simulator itself broke down. Then the run says nothing about the design under test. */
+  died: string | null = null;
   async start(dir: string, links: Link[]): Promise<void> {
     const cfg: NetConfig = { control: PORTS.net, links, ...DELAY };
     this.child = await startNode(join(import.meta.dirname, 'net/netsim.ts'), { NET_CONFIG: JSON.stringify(cfg) }, join(dir, 'net.log'), PORTS.net);
+    const child = this.child;
+    child.on('exit', (code) => { if (this.child === child) this.died = `the network simulator ended with ${code}: ${readFileSync(join(dir, 'net.log'), 'utf8').slice(-600)}`; });
   }
   async cut(...pairs: [Region, Region][]): Promise<void> { await post(PORTS.net, '/cut', { pairs }); }
   /** Cuts one region off from all others. */
@@ -48,7 +52,7 @@ export class Network {
   async needle(name: string, raw: Buffer): Promise<void> { await post(PORTS.net, '/needle', { name, b64: raw.toString('base64') }); }
   async members(m: Record<string, Region>): Promise<void> { await post(PORTS.net, '/members', m); }
   async stats(): Promise<{ hits: Hits; bytes: Record<string, number> }> { return (await post<{ hits: Hits; bytes: Record<string, number> }>(PORTS.net, '/stats')).body; }
-  async stop(): Promise<void> { if (this.child?.pid) await killTree(this.child.pid); this.child = null; }
+  async stop(): Promise<void> { const c = this.child; this.child = null; if (c?.pid) await killTree(c.pid); }
 }
 
 export interface LabOptions {

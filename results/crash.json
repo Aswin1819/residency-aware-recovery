@@ -1,0 +1,344 @@
+{
+ "about": "A process is killed at a named step. Every count except acked and restarts should be 0.",
+ "machine": {
+  "cpu": "AMD Ryzen 7 250 w/ Radeon 780M Graphics",
+  "logicalCores": 16,
+  "memoryGb": 14.7,
+  "os": "win32 10.0.26300",
+  "node": "v24.15.0"
+ },
+ "runs": [
+  {
+   "id": "T1/write/after-commit/region-lost-at-once",
+   "at": "2026-12-27T15:32:37.012Z",
+   "result": {
+    "acked": 30,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/write/after-commit/region-lost-at-once",
+   "at": "2026-12-27T15:32:59.062Z",
+   "result": {
+    "acked": 34,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/write/after-commit/restart-then-loss",
+   "at": "2026-12-27T15:33:21.770Z",
+   "result": {
+    "acked": 114,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/write/after-commit/restart-then-loss",
+   "at": "2026-12-27T15:33:50.078Z",
+   "result": {
+    "acked": 123,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/write/after-copy/region-lost-at-once",
+   "at": "2026-12-27T15:34:17.373Z",
+   "result": {
+    "acked": 175,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/write/after-copy/region-lost-at-once",
+   "at": "2026-12-27T15:34:41.874Z",
+   "result": {
+    "acked": 36,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/write/after-copy/restart-then-loss",
+   "at": "2026-12-27T15:35:03.318Z",
+   "result": {
+    "acked": 261,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/write/after-copy/restart-then-loss",
+   "at": "2026-12-27T15:35:33.188Z",
+   "result": {
+    "acked": 129,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/write/after-witness/region-lost-at-once",
+   "at": "2026-12-27T15:36:00.851Z",
+   "result": {
+    "acked": 117,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/write/after-witness/region-lost-at-once",
+   "at": "2026-12-27T15:36:25.880Z",
+   "result": {
+    "acked": 117,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/write/after-witness/restart-then-loss",
+   "at": "2026-12-27T15:36:48.814Z",
+   "result": {
+    "acked": 209,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/write/after-witness/restart-then-loss",
+   "at": "2026-12-27T15:37:19.151Z",
+   "result": {
+    "acked": 211,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/recovery/recover-epoch",
+   "at": "2026-12-27T15:37:47.228Z",
+   "result": {
+    "acked": 182,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/recovery/recover-epoch",
+   "at": "2026-12-27T15:38:17.192Z",
+   "result": {
+    "acked": 192,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/recovery/recover-fence",
+   "at": "2026-12-27T15:38:48.526Z",
+   "result": {
+    "acked": 169,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/recovery/recover-fence",
+   "at": "2026-12-27T15:39:18.376Z",
+   "result": {
+    "acked": 186,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/recovery/recover-sealed",
+   "at": "2026-12-27T15:39:49.644Z",
+   "result": {
+    "acked": 178,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/recovery/recover-sealed",
+   "at": "2026-12-27T15:40:23.029Z",
+   "result": {
+    "acked": 192,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/recovery/recover-before-report",
+   "at": "2026-12-27T15:40:55.793Z",
+   "result": {
+    "acked": 183,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/recovery/recover-before-report",
+   "at": "2026-12-27T15:41:27.005Z",
+   "result": {
+    "acked": 183,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T1/recovery/recover-after-report",
+   "at": "2026-12-27T15:41:57.332Z",
+   "result": {
+    "acked": 168,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  },
+  {
+   "id": "T2/recovery/recover-after-report",
+   "at": "2026-12-27T15:42:26.998Z",
+   "result": {
+    "acked": 189,
+    "unnamed": 0,
+    "wrong": 0,
+    "problems": 0,
+    "misleadingReads": 0,
+    "doubleHome": 0,
+    "violations": 0,
+    "restarts": 1,
+    "sealedLost": 0
+   }
+  }
+ ],
+ "spoiled": [],
+ "failed": []
+}

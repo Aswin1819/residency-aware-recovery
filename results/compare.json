@@ -1,0 +1,3464 @@
+{
+ "about": "One region is destroyed while clients write. See README for the meaning of each field.",
+ "machine": {
+  "cpu": "AMD Ryzen 7 250 w/ Radeon 780M Graphics",
+  "logicalCores": 16,
+  "memoryGb": 14.7,
+  "os": "win32 10.0.26300",
+  "node": "v24.15.0"
+ },
+ "runs": [
+  {
+   "id": "sudden/one-region/1",
+   "at": "2026-12-27T14:06:05.333Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 514,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 514,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 2.470458984375,
+      "p99": 47.87744140625,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 508,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 508,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 2.258056640625,
+      "p99": 48.47509765625,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 498,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 498,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 2.24072265625,
+      "p99": 48.21435546875,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 508,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 508,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 2.380126953125,
+      "p99": 48.13134765625,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/async-abroad/1",
+   "at": "2026-12-27T14:06:15.685Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 635,
+      "kept": 631,
+      "unreadable": 0,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.589599609375,
+      "p99": 34.70166015625,
+      "reopened": 3364.238525390625
+     },
+     "sealed": {
+      "acked": 634,
+      "kept": 630,
+      "unreadable": 0,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.591064453125,
+      "p99": 34.89697265625,
+      "reopened": 3364.02197265625
+     },
+     "homebound": {
+      "acked": 627,
+      "kept": 623,
+      "unreadable": 0,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.529541015625,
+      "p99": 19.32373046875,
+      "reopened": 3362.79150390625
+     },
+     "silent": {
+      "acked": 626,
+      "kept": 622,
+      "unreadable": 0,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.557373046875,
+      "p99": 19.191650390625,
+      "reopened": 3362.063232421875
+     }
+    },
+    "violations": {
+     "body:sealed": 2101,
+     "subject:sealed": 2102,
+     "body:silent": 2056,
+     "subject:silent": 2053,
+     "body:homebound": 2232,
+     "subject:homebound": 2235
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/async-abroad-encrypted/1",
+   "at": "2026-12-27T14:06:32.294Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 631,
+      "kept": 0,
+      "unreadable": 623,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.781005859375,
+      "p99": 47.61279296875,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 628,
+      "kept": 0,
+      "unreadable": 620,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.843017578125,
+      "p99": 47.010009765625,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 633,
+      "kept": 0,
+      "unreadable": 625,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.828857421875,
+      "p99": 47.345947265625,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 633,
+      "kept": 0,
+      "unreadable": 625,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.71142578125,
+      "p99": 47.457275390625,
+      "reopened": null
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 1923,
+     "ciphertext:silent": 1928
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/sync-abroad-key-at-home/1",
+   "at": "2026-12-27T14:06:48.506Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 157,
+      "kept": 157,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 91.546142578125,
+      "p99": 222.118896484375,
+      "reopened": 3343.087890625
+     },
+     "sealed": {
+      "acked": 156,
+      "kept": 156,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 91.775390625,
+      "p99": 237.075439453125,
+      "reopened": 3339.41845703125
+     },
+     "homebound": {
+      "acked": 157,
+      "kept": 157,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 91.74609375,
+      "p99": 208.29931640625,
+      "reopened": 3340.658203125
+     },
+     "silent": {
+      "acked": 156,
+      "kept": 156,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 91.70751953125,
+      "p99": 183.32373046875,
+      "reopened": 3340.244384765625
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 1367,
+     "ciphertext:silent": 1377
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/second-region/1",
+   "at": "2026-12-27T14:07:05.212Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 316,
+      "kept": 316,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 30.9248046875,
+      "p99": 146.226318359375,
+      "reopened": 3436.95068359375
+     },
+     "sealed": {
+      "acked": 316,
+      "kept": 316,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 30.908935546875,
+      "p99": 119.208984375,
+      "reopened": 3438.133544921875
+     },
+     "homebound": {
+      "acked": 319,
+      "kept": 319,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.786865234375,
+      "p99": 97.351806640625,
+      "reopened": 3440.903076171875
+     },
+     "silent": {
+      "acked": 316,
+      "kept": 316,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 31.02685546875,
+      "p99": 126.85888671875,
+      "reopened": 3438.626708984375
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/second-region-fallback/1",
+   "at": "2026-12-27T14:07:20.729Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 295,
+      "kept": 295,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 30.8701171875,
+      "p99": 151.56884765625,
+      "reopened": 3411.455078125
+     },
+     "sealed": {
+      "acked": 295,
+      "kept": 295,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 30.8779296875,
+      "p99": 163.067626953125,
+      "reopened": 3414.6884765625
+     },
+     "homebound": {
+      "acked": 296,
+      "kept": 296,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 30.837158203125,
+      "p99": 151.49560546875,
+      "reopened": 3412.66259765625
+     },
+     "silent": {
+      "acked": 296,
+      "kept": 296,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 30.769775390625,
+      "p99": 151.896484375,
+      "reopened": 3414.193359375
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/T0/1",
+   "at": "2026-12-27T14:07:35.858Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 88,
+      "kept": 88,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 175.84765625,
+      "p99": 381.236083984375,
+      "reopened": 9091.38330078125
+     },
+     "sealed": {
+      "acked": 88,
+      "kept": 0,
+      "unreadable": 88,
+      "lost": 0,
+      "named": 88,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 173.90576171875,
+      "p99": 353.63330078125,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 92,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 92,
+      "named": 92,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 180.896728515625,
+      "p99": 333.707275390625,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 563,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 563,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 6.423583984375,
+      "p99": 140.410400390625,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": 8660,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "refused": 77,
+     "current": 83
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "sudden/T1/1",
+   "at": "2026-12-27T14:08:02.293Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 100,
+      "kept": 100,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 1,
+      "p50": 168.73876953125,
+      "p99": 390.16796875,
+      "reopened": 10896.667236328125
+     },
+     "sealed": {
+      "acked": 97,
+      "kept": 97,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 167.248779296875,
+      "p99": 470.925537109375,
+      "reopened": 10898.8330078125
+     },
+     "homebound": {
+      "acked": 101,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 101,
+      "named": 101,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 169.53076171875,
+      "p99": 272.275634765625,
+      "reopened": 10936.875
+     },
+     "silent": {
+      "acked": 617,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 617,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 6.6484375,
+      "p99": 66.9970703125,
+      "reopened": 10776.911376953125
+     }
+    },
+    "violations": {},
+    "reportMs": 10503,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 176
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "sudden/T2/1",
+   "at": "2026-12-27T14:08:31.997Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 100,
+      "kept": 100,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 157.284423828125,
+      "p99": 378.998046875,
+      "reopened": 11680.282470703125
+     },
+     "sealed": {
+      "acked": 101,
+      "kept": 101,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 156.914794921875,
+      "p99": 278.78466796875,
+      "reopened": 11635.584228515625
+     },
+     "homebound": {
+      "acked": 104,
+      "kept": 104,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 156.43603515625,
+      "p99": 302.156982421875,
+      "reopened": 11634.488037109375
+     },
+     "silent": {
+      "acked": 257,
+      "kept": 257,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 47.625244140625,
+      "p99": 160.86279296875,
+      "reopened": 11649.3193359375
+     }
+    },
+    "violations": {},
+    "reportMs": 11245,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 178
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/async-abroad/1",
+   "at": "2026-12-27T14:09:02.569Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 1005,
+      "kept": 633,
+      "unreadable": 0,
+      "lost": 372,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.46923828125,
+      "p99": 68.164306640625,
+      "reopened": 3421.171142578125
+     },
+     "sealed": {
+      "acked": 997,
+      "kept": 625,
+      "unreadable": 0,
+      "lost": 372,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.488037109375,
+      "p99": 67.983642578125,
+      "reopened": 3435.579345703125
+     },
+     "homebound": {
+      "acked": 1002,
+      "kept": 630,
+      "unreadable": 0,
+      "lost": 372,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.5224609375,
+      "p99": 68.168701171875,
+      "reopened": 3419.242919921875
+     },
+     "silent": {
+      "acked": 995,
+      "kept": 623,
+      "unreadable": 0,
+      "lost": 372,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.478271484375,
+      "p99": 67.932861328125,
+      "reopened": 3424.823486328125
+     }
+    },
+    "violations": {
+     "body:homebound": 2651,
+     "subject:homebound": 2651,
+     "body:sealed": 2801,
+     "subject:sealed": 2798,
+     "body:silent": 2786,
+     "subject:silent": 2786
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/async-abroad-encrypted/1",
+   "at": "2026-12-27T14:09:22.811Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 1117,
+      "kept": 0,
+      "unreadable": 614,
+      "lost": 503,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.5029296875,
+      "p99": 69.83837890625,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 1122,
+      "kept": 0,
+      "unreadable": 621,
+      "lost": 501,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.4599609375,
+      "p99": 69.963623046875,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 1117,
+      "kept": 0,
+      "unreadable": 616,
+      "lost": 501,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.492431640625,
+      "p99": 82.77587890625,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 1119,
+      "kept": 0,
+      "unreadable": 616,
+      "lost": 503,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.669921875,
+      "p99": 86.393798828125,
+      "reopened": null
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 2802,
+     "ciphertext:silent": 2394
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/sync-abroad-key-at-home/1",
+   "at": "2026-12-27T14:09:42.866Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 136,
+      "kept": 136,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 106.098388671875,
+      "p99": 300.543212890625,
+      "reopened": 3441.439208984375
+     },
+     "sealed": {
+      "acked": 138,
+      "kept": 138,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 106.3544921875,
+      "p99": 243.448486328125,
+      "reopened": 3441.2431640625
+     },
+     "homebound": {
+      "acked": 139,
+      "kept": 139,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 105.644775390625,
+      "p99": 211.327880859375,
+      "reopened": 3438.751220703125
+     },
+     "silent": {
+      "acked": 137,
+      "kept": 137,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 106.44287109375,
+      "p99": 257.893310546875,
+      "reopened": 3442.980712890625
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 1343,
+     "ciphertext:silent": 1005
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/second-region/1",
+   "at": "2026-12-27T14:10:02.958Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 278,
+      "kept": 278,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 45.1279296875,
+      "p99": 149.25390625,
+      "reopened": 3344.465087890625
+     },
+     "sealed": {
+      "acked": 281,
+      "kept": 281,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 45.09033203125,
+      "p99": 113.837646484375,
+      "reopened": 3343.839599609375
+     },
+     "homebound": {
+      "acked": 281,
+      "kept": 281,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 45.01416015625,
+      "p99": 134.854736328125,
+      "reopened": 3340.250732421875
+     },
+     "silent": {
+      "acked": 286,
+      "kept": 286,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 44.90087890625,
+      "p99": 88.27001953125,
+      "reopened": 3351.593994140625
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/second-region-fallback/1",
+   "at": "2026-12-27T14:10:21.870Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 377,
+      "kept": 321,
+      "unreadable": 0,
+      "lost": 56,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.53125,
+      "p99": 1218.56640625,
+      "reopened": 3477.630615234375
+     },
+     "sealed": {
+      "acked": 377,
+      "kept": 321,
+      "unreadable": 0,
+      "lost": 56,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.71142578125,
+      "p99": 1217.21435546875,
+      "reopened": 3521.600830078125
+     },
+     "homebound": {
+      "acked": 376,
+      "kept": 320,
+      "unreadable": 0,
+      "lost": 56,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.67724609375,
+      "p99": 1217.926513671875,
+      "reopened": 3482.203369140625
+     },
+     "silent": {
+      "acked": 375,
+      "kept": 319,
+      "unreadable": 0,
+      "lost": 56,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.78662109375,
+      "p99": 1219.19580078125,
+      "reopened": 3483.64306640625
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/T0/1",
+   "at": "2026-12-27T14:10:41.218Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 92,
+      "kept": 92,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 77,
+      "unconfirmed": 4,
+      "p50": 170.024658203125,
+      "p99": 384.321533203125,
+      "reopened": 10407.23486328125
+     },
+     "sealed": {
+      "acked": 92,
+      "kept": 0,
+      "unreadable": 92,
+      "lost": 0,
+      "named": 92,
+      "wrong": 0,
+      "refused": 77,
+      "unconfirmed": 4,
+      "p50": 172.565673828125,
+      "p99": 439.992431640625,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 172,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 172,
+      "named": 172,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 171.251953125,
+      "p99": 410.82373046875,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 1060,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 1060,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 5.2001953125,
+      "p99": 107.418701171875,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": 9938,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "possibly_stale": 62,
+     "refused": 74,
+     "current": 19
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/T1/1",
+   "at": "2026-12-27T14:11:12.175Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 98,
+      "kept": 98,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 77,
+      "unconfirmed": 4,
+      "p50": 163.51708984375,
+      "p99": 283.11376953125,
+      "reopened": 9502.1572265625
+     },
+     "sealed": {
+      "acked": 97,
+      "kept": 97,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 73,
+      "unconfirmed": 4,
+      "p50": 162.27001953125,
+      "p99": 438.32958984375,
+      "reopened": 9547.82470703125
+     },
+     "homebound": {
+      "acked": 184,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 184,
+      "named": 184,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 162.25244140625,
+      "p99": 211.23095703125,
+      "reopened": 9546.677978515625
+     },
+     "silent": {
+      "acked": 1062,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 1062,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 4.573974609375,
+      "p99": 41.638427734375,
+      "reopened": 9288.04052734375
+     }
+    },
+    "violations": {},
+    "reportMs": 9017,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 175
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/T2/1",
+   "at": "2026-12-27T14:11:44.648Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 179,
+      "kept": 179,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 155.749755859375,
+      "p99": 336.8857421875,
+      "reopened": 11514.64599609375
+     },
+     "sealed": {
+      "acked": 181,
+      "kept": 181,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 154.984619140625,
+      "p99": 321.23974609375,
+      "reopened": 11560.568603515625
+     },
+     "homebound": {
+      "acked": 105,
+      "kept": 105,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 74,
+      "unconfirmed": 4,
+      "p50": 154.831298828125,
+      "p99": 305.779296875,
+      "reopened": 11516.193603515625
+     },
+     "silent": {
+      "acked": 232,
+      "kept": 232,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 76,
+      "unconfirmed": 4,
+      "p50": 55.259521484375,
+      "p99": 201.040283203125,
+      "reopened": 11387.08056640625
+     }
+    },
+    "violations": {},
+    "reportMs": 11125,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 255
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "sudden/one-region/2",
+   "at": "2026-12-27T14:12:19.121Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 417,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 417,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 18.582275390625,
+      "p99": 155.40380859375,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 418,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 418,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 18.756103515625,
+      "p99": 143.791015625,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 420,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 420,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 18.583740234375,
+      "p99": 155.52294921875,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 417,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 417,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 18.490478515625,
+      "p99": 155.61376953125,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/async-abroad/2",
+   "at": "2026-12-27T14:12:29.199Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 620,
+      "kept": 616,
+      "unreadable": 0,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.48046875,
+      "p99": 30.237060546875,
+      "reopened": 3311.755859375
+     },
+     "sealed": {
+      "acked": 624,
+      "kept": 620,
+      "unreadable": 0,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.51318359375,
+      "p99": 30.20849609375,
+      "reopened": 3356.03759765625
+     },
+     "homebound": {
+      "acked": 625,
+      "kept": 621,
+      "unreadable": 0,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.46630859375,
+      "p99": 40.768310546875,
+      "reopened": 3311.0400390625
+     },
+     "silent": {
+      "acked": 622,
+      "kept": 618,
+      "unreadable": 0,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.480712890625,
+      "p99": 30.0458984375,
+      "reopened": 3309.832275390625
+     }
+    },
+    "violations": {
+     "body:sealed": 2097,
+     "subject:sealed": 2103,
+     "body:homebound": 2277,
+     "subject:homebound": 2277,
+     "body:silent": 2102,
+     "subject:silent": 2105
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/async-abroad-encrypted/2",
+   "at": "2026-12-27T14:12:45.361Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 568,
+      "kept": 0,
+      "unreadable": 560,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.46875,
+      "p99": 123.181884765625,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 571,
+      "kept": 0,
+      "unreadable": 563,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.5224609375,
+      "p99": 123.859375,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 566,
+      "kept": 0,
+      "unreadable": 558,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.64111328125,
+      "p99": 123.600830078125,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 570,
+      "kept": 0,
+      "unreadable": 562,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.499755859375,
+      "p99": 123.59130859375,
+      "reopened": null
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 1932,
+     "ciphertext:silent": 2195
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/sync-abroad-key-at-home/2",
+   "at": "2026-12-27T14:13:01.436Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 132,
+      "kept": 132,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 107.15478515625,
+      "p99": 319.84033203125,
+      "reopened": 3741.320068359375
+     },
+     "sealed": {
+      "acked": 136,
+      "kept": 136,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 107.078369140625,
+      "p99": 223.541015625,
+      "reopened": 3668.986328125
+     },
+     "homebound": {
+      "acked": 135,
+      "kept": 135,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 107.278076171875,
+      "p99": 235.327880859375,
+      "reopened": 3668.56103515625
+     },
+     "silent": {
+      "acked": 135,
+      "kept": 135,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 107.073974609375,
+      "p99": 287.0458984375,
+      "reopened": 3668.488037109375
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 961,
+     "ciphertext:silent": 953
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/second-region/2",
+   "at": "2026-12-27T14:13:20.152Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 272,
+      "kept": 272,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 43.933349609375,
+      "p99": 186.242919921875,
+      "reopened": 3373.340087890625
+     },
+     "sealed": {
+      "acked": 273,
+      "kept": 273,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 31.556396484375,
+      "p99": 183.197021484375,
+      "reopened": 3382.925537109375
+     },
+     "homebound": {
+      "acked": 271,
+      "kept": 271,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 43.959716796875,
+      "p99": 197.604248046875,
+      "reopened": 3346.412353515625
+     },
+     "silent": {
+      "acked": 269,
+      "kept": 269,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 43.903076171875,
+      "p99": 213.466064453125,
+      "reopened": 3350.058837890625
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/second-region-fallback/2",
+   "at": "2026-12-27T14:13:35.602Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 276,
+      "kept": 276,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 30.937744140625,
+      "p99": 183.44580078125,
+      "reopened": 3500.2431640625
+     },
+     "sealed": {
+      "acked": 273,
+      "kept": 273,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.8994140625,
+      "p99": 183.06640625,
+      "reopened": 3499.93115234375
+     },
+     "homebound": {
+      "acked": 273,
+      "kept": 273,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 31.024169921875,
+      "p99": 192.225341796875,
+      "reopened": 3466.026123046875
+     },
+     "silent": {
+      "acked": 274,
+      "kept": 274,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 30.91259765625,
+      "p99": 183.666748046875,
+      "reopened": 3500.318359375
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/T0/2",
+   "at": "2026-12-27T14:13:51.084Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 101,
+      "kept": 101,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 154.2119140625,
+      "p99": 310.896728515625,
+      "reopened": 9149.538818359375
+     },
+     "sealed": {
+      "acked": 101,
+      "kept": 0,
+      "unreadable": 101,
+      "lost": 0,
+      "named": 101,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 155.524658203125,
+      "p99": 310.8251953125,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 104,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 104,
+      "named": 104,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 155.299072265625,
+      "p99": 273.421875,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 625,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 625,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 5.054931640625,
+      "p99": 59.642578125,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": 8757,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 90,
+     "refused": 82
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "sudden/T1/2",
+   "at": "2026-12-27T14:14:18.232Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 99,
+      "kept": 99,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 157.39013671875,
+      "p99": 263.395263671875,
+      "reopened": 10270.35888671875
+     },
+     "sealed": {
+      "acked": 101,
+      "kept": 101,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 156.3046875,
+      "p99": 242.45458984375,
+      "reopened": 10358.051513671875
+     },
+     "homebound": {
+      "acked": 101,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 101,
+      "named": 101,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 156.860107421875,
+      "p99": 258.1943359375,
+      "reopened": 10268.45263671875
+     },
+     "silent": {
+      "acked": 606,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 606,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 5.409423828125,
+      "p99": 74.48681640625,
+      "reopened": 10135.404541015625
+     }
+    },
+    "violations": {},
+    "reportMs": 9848,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 178
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "sudden/T2/2",
+   "at": "2026-12-27T14:14:46.263Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 108,
+      "kept": 108,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 1,
+      "p50": 154.25146484375,
+      "p99": 245.07177734375,
+      "reopened": 10512.91162109375
+     },
+     "sealed": {
+      "acked": 104,
+      "kept": 104,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 156.032470703125,
+      "p99": 254.950927734375,
+      "reopened": 10424.269775390625
+     },
+     "homebound": {
+      "acked": 105,
+      "kept": 105,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 156.162109375,
+      "p99": 253.388427734375,
+      "reopened": 10409.849853515625
+     },
+     "silent": {
+      "acked": 254,
+      "kept": 254,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 53.16357421875,
+      "p99": 133.054931640625,
+      "reopened": 10230.470703125
+     }
+    },
+    "violations": {},
+    "reportMs": 9989,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 195
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/async-abroad/2",
+   "at": "2026-12-27T14:15:15.063Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 967,
+      "kept": 619,
+      "unreadable": 0,
+      "lost": 348,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.590576171875,
+      "p99": 51.038818359375,
+      "reopened": 3497.84912109375
+     },
+     "sealed": {
+      "acked": 971,
+      "kept": 623,
+      "unreadable": 0,
+      "lost": 348,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.593994140625,
+      "p99": 50.92431640625,
+      "reopened": 3479.54638671875
+     },
+     "homebound": {
+      "acked": 973,
+      "kept": 625,
+      "unreadable": 0,
+      "lost": 348,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.672119140625,
+      "p99": 51.076171875,
+      "reopened": 3479.724853515625
+     },
+     "silent": {
+      "acked": 971,
+      "kept": 623,
+      "unreadable": 0,
+      "lost": 348,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.622802734375,
+      "p99": 50.845703125,
+      "reopened": 3496.44189453125
+     }
+    },
+    "violations": {
+     "body:homebound": 2603,
+     "subject:homebound": 2599,
+     "body:silent": 2582,
+     "subject:silent": 2587,
+     "body:sealed": 2763,
+     "subject:sealed": 2761
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/async-abroad-encrypted/2",
+   "at": "2026-12-27T14:15:35.350Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 943,
+      "kept": 0,
+      "unreadable": 623,
+      "lost": 320,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.82177734375,
+      "p99": 98.89404296875,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 943,
+      "kept": 0,
+      "unreadable": 623,
+      "lost": 320,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.86669921875,
+      "p99": 98.58349609375,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 941,
+      "kept": 0,
+      "unreadable": 621,
+      "lost": 320,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.738037109375,
+      "p99": 98.426513671875,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 946,
+      "kept": 0,
+      "unreadable": 626,
+      "lost": 320,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.81787109375,
+      "p99": 98.088134765625,
+      "reopened": null
+     }
+    },
+    "violations": {
+     "ciphertext:silent": 2443,
+     "ciphertext:homebound": 2407
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/sync-abroad-key-at-home/2",
+   "at": "2026-12-27T14:15:54.961Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 155,
+      "kept": 155,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 91.584228515625,
+      "p99": 212.042724609375,
+      "reopened": 3364.11669921875
+     },
+     "sealed": {
+      "acked": 155,
+      "kept": 155,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 91.432373046875,
+      "p99": 253.242919921875,
+      "reopened": 3366.55419921875
+     },
+     "homebound": {
+      "acked": 156,
+      "kept": 156,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 91.237060546875,
+      "p99": 239.94287109375,
+      "reopened": 3365.307373046875
+     },
+     "silent": {
+      "acked": 154,
+      "kept": 154,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 91.564208984375,
+      "p99": 268.91455078125,
+      "reopened": 3363.547607421875
+     }
+    },
+    "violations": {
+     "ciphertext:silent": 1354,
+     "ciphertext:homebound": 692
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/second-region/2",
+   "at": "2026-12-27T14:16:14.740Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 276,
+      "kept": 276,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 44.931640625,
+      "p99": 122.45166015625,
+      "reopened": 3360.89599609375
+     },
+     "sealed": {
+      "acked": 275,
+      "kept": 275,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 45.1943359375,
+      "p99": 126.924072265625,
+      "reopened": 3361.022705078125
+     },
+     "homebound": {
+      "acked": 278,
+      "kept": 278,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 45.138671875,
+      "p99": 103.960693359375,
+      "reopened": 3359.767822265625
+     },
+     "silent": {
+      "acked": 272,
+      "kept": 272,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 45.0205078125,
+      "p99": 122.6875,
+      "reopened": 3365.533447265625
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/second-region-fallback/2",
+   "at": "2026-12-27T14:16:33.256Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 375,
+      "kept": 323,
+      "unreadable": 0,
+      "lost": 52,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.837646484375,
+      "p99": 1260.936767578125,
+      "reopened": 3444.343994140625
+     },
+     "sealed": {
+      "acked": 377,
+      "kept": 325,
+      "unreadable": 0,
+      "lost": 52,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.702392578125,
+      "p99": 1288.864501953125,
+      "reopened": 3425.542236328125
+     },
+     "homebound": {
+      "acked": 378,
+      "kept": 326,
+      "unreadable": 0,
+      "lost": 52,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.6669921875,
+      "p99": 1288.492431640625,
+      "reopened": 3446.771240234375
+     },
+     "silent": {
+      "acked": 375,
+      "kept": 323,
+      "unreadable": 0,
+      "lost": 52,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 30.794189453125,
+      "p99": 1249.591552734375,
+      "reopened": 3442.66015625
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/T1/2",
+   "at": "2026-12-27T14:17:49.117Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 105,
+      "kept": 105,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 75,
+      "unconfirmed": 4,
+      "p50": 156.281005859375,
+      "p99": 217.4072265625,
+      "reopened": 10210.18994140625
+     },
+     "sealed": {
+      "acked": 104,
+      "kept": 104,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 73,
+      "unconfirmed": 4,
+      "p50": 158.149169921875,
+      "p99": 261.340087890625,
+      "reopened": 10241.017578125
+     },
+     "homebound": {
+      "acked": 189,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 189,
+      "named": 189,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 156.018310546875,
+      "p99": 242.8603515625,
+      "reopened": 10212.257568359375
+     },
+     "silent": {
+      "acked": 1134,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 1134,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 4.712890625,
+      "p99": 28.36865234375,
+      "reopened": 10068.7685546875
+     }
+    },
+    "violations": {},
+    "reportMs": 9829,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 188,
+     "stale": 3
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/T2/2",
+   "at": "2026-12-27T14:18:20.429Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 192,
+      "kept": 192,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 154.27294921875,
+      "p99": 260.563720703125,
+      "reopened": 8997.895263671875
+     },
+     "sealed": {
+      "acked": 193,
+      "kept": 193,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 155.007080078125,
+      "p99": 256.574951171875,
+      "reopened": 8999.115966796875
+     },
+     "homebound": {
+      "acked": 109,
+      "kept": 109,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 71,
+      "unconfirmed": 4,
+      "p50": 154.60595703125,
+      "p99": 205.80810546875,
+      "reopened": 9042.626953125
+     },
+     "silent": {
+      "acked": 236,
+      "kept": 236,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 74,
+      "unconfirmed": 4,
+      "p50": 53.905517578125,
+      "p99": 207.418212890625,
+      "reopened": 8772.897705078125
+     }
+    },
+    "violations": {},
+    "reportMs": 8586,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 264
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "sudden/one-region/3",
+   "at": "2026-12-27T14:18:49.999Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 607,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 607,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.316162109375,
+      "p99": 45.873046875,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 610,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 610,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.311767578125,
+      "p99": 45.5751953125,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 609,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 609,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.2822265625,
+      "p99": 45.404052734375,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 614,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 614,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.310302734375,
+      "p99": 45.610107421875,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/async-abroad/3",
+   "at": "2026-12-27T14:18:58.767Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 588,
+      "kept": 580,
+      "unreadable": 0,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.480224609375,
+      "p99": 114.8955078125,
+      "reopened": 3302.174560546875
+     },
+     "sealed": {
+      "acked": 579,
+      "kept": 571,
+      "unreadable": 0,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.472900390625,
+      "p99": 117.401123046875,
+      "reopened": 3302.8291015625
+     },
+     "homebound": {
+      "acked": 590,
+      "kept": 582,
+      "unreadable": 0,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.44091796875,
+      "p99": 117.02880859375,
+      "reopened": 3300.88623046875
+     },
+     "silent": {
+      "acked": 583,
+      "kept": 575,
+      "unreadable": 0,
+      "lost": 8,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.454833984375,
+      "p99": 117.329345703125,
+      "reopened": 3302.077880859375
+     }
+    },
+    "violations": {
+     "body:homebound": 2168,
+     "subject:homebound": 2170,
+     "body:silent": 2499,
+     "subject:silent": 2495,
+     "body:sealed": 2297,
+     "subject:sealed": 2301
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/async-abroad-encrypted/3",
+   "at": "2026-12-27T14:19:13.230Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 618,
+      "kept": 0,
+      "unreadable": 614,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.52294921875,
+      "p99": 21.235107421875,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 612,
+      "kept": 0,
+      "unreadable": 608,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.4931640625,
+      "p99": 20.75244140625,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 610,
+      "kept": 0,
+      "unreadable": 606,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.56201171875,
+      "p99": 20.84912109375,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 610,
+      "kept": 0,
+      "unreadable": 606,
+      "lost": 4,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.43310546875,
+      "p99": 21.1123046875,
+      "reopened": null
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 2492,
+     "ciphertext:silent": 2044
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/sync-abroad-key-at-home/3",
+   "at": "2026-12-27T14:19:27.915Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 150,
+      "kept": 150,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 96.977783203125,
+      "p99": 233.898681640625,
+      "reopened": 3315.63525390625
+     },
+     "sealed": {
+      "acked": 151,
+      "kept": 151,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 96.99951171875,
+      "p99": 187.376708984375,
+      "reopened": 3316.172119140625
+     },
+     "homebound": {
+      "acked": 151,
+      "kept": 151,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 97.124755859375,
+      "p99": 173.14599609375,
+      "reopened": 3315.38671875
+     },
+     "silent": {
+      "acked": 150,
+      "kept": 150,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 96.947265625,
+      "p99": 221.2607421875,
+      "reopened": 3316.764892578125
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 997,
+     "ciphertext:silent": 997
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/second-region/3",
+   "at": "2026-12-27T14:19:42.906Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 301,
+      "kept": 301,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 32.43994140625,
+      "p99": 139.615478515625,
+      "reopened": 3233.303955078125
+     },
+     "sealed": {
+      "acked": 304,
+      "kept": 304,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 32.56689453125,
+      "p99": 144.784912109375,
+      "reopened": 3232.99658203125
+     },
+     "homebound": {
+      "acked": 301,
+      "kept": 301,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 32.51611328125,
+      "p99": 161.869384765625,
+      "reopened": 3234.720458984375
+     },
+     "silent": {
+      "acked": 301,
+      "kept": 301,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 32.47802734375,
+      "p99": 161.451904296875,
+      "reopened": 3231.984619140625
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/second-region-fallback/3",
+   "at": "2026-12-27T14:19:56.624Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 306,
+      "kept": 306,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 32.6025390625,
+      "p99": 75.625732421875,
+      "reopened": 3438.43994140625
+     },
+     "sealed": {
+      "acked": 308,
+      "kept": 308,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 32.522216796875,
+      "p99": 88.6572265625,
+      "reopened": 3437.184814453125
+     },
+     "homebound": {
+      "acked": 303,
+      "kept": 303,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 32.6748046875,
+      "p99": 147.7587890625,
+      "reopened": 3444.020751953125
+     },
+     "silent": {
+      "acked": 306,
+      "kept": 306,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 32.379638671875,
+      "p99": 74.690185546875,
+      "reopened": 3445.63525390625
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "sudden/T0/3",
+   "at": "2026-12-27T14:20:10.949Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 93,
+      "kept": 93,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 174.572021484375,
+      "p99": 359.430419921875,
+      "reopened": 7940.502197265625
+     },
+     "sealed": {
+      "acked": 89,
+      "kept": 0,
+      "unreadable": 89,
+      "lost": 0,
+      "named": 89,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 175.09814453125,
+      "p99": 383.65087890625,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 96,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 96,
+      "named": 96,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 168.2919921875,
+      "p99": 348.59814453125,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 561,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 561,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 4.230224609375,
+      "p99": 61.548095703125,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": 7684,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "possibly_stale": 52,
+     "refused": 71,
+     "current": 38
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "sudden/T1/3",
+   "at": "2026-12-27T14:20:35.170Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 97,
+      "kept": 97,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 162.846435546875,
+      "p99": 282.463134765625,
+      "reopened": 9810.9775390625
+     },
+     "sealed": {
+      "acked": 97,
+      "kept": 97,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 1,
+      "p50": 160.797119140625,
+      "p99": 327.801025390625,
+      "reopened": 9795.3779296875
+     },
+     "homebound": {
+      "acked": 97,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 97,
+      "named": 97,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 3,
+      "p50": 161.77392578125,
+      "p99": 237.394287109375,
+      "reopened": 9795.5869140625
+     },
+     "silent": {
+      "acked": 584,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 584,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 4.847900390625,
+      "p99": 52.02587890625,
+      "reopened": 9606.880126953125
+     }
+    },
+    "violations": {},
+    "reportMs": 9392,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 182
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "sudden/T2/3",
+   "at": "2026-12-27T14:21:02.918Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 104,
+      "kept": 104,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 161.25390625,
+      "p99": 203.20068359375,
+      "reopened": 9440.81884765625
+     },
+     "sealed": {
+      "acked": 100,
+      "kept": 100,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 161.16064453125,
+      "p99": 270.3828125,
+      "reopened": 9437.843505859375
+     },
+     "homebound": {
+      "acked": 100,
+      "kept": 100,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 161.649169921875,
+      "p99": 273.8115234375,
+      "reopened": 9439.20703125
+     },
+     "silent": {
+      "acked": 251,
+      "kept": 251,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 2,
+      "p50": 48.66552734375,
+      "p99": 106.53173828125,
+      "reopened": 9253.082275390625
+     }
+    },
+    "violations": {},
+    "reportMs": 9056,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 186
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/async-abroad/3",
+   "at": "2026-12-27T14:21:30.453Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 846,
+      "kept": 526,
+      "unreadable": 0,
+      "lost": 320,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.778564453125,
+      "p99": 112.951416015625,
+      "reopened": 3891.8984375
+     },
+     "sealed": {
+      "acked": 840,
+      "kept": 520,
+      "unreadable": 0,
+      "lost": 320,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.7724609375,
+      "p99": 113.1171875,
+      "reopened": 3887.089599609375
+     },
+     "homebound": {
+      "acked": 843,
+      "kept": 523,
+      "unreadable": 0,
+      "lost": 320,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.86083984375,
+      "p99": 112.99755859375,
+      "reopened": 3888.36181640625
+     },
+     "silent": {
+      "acked": 841,
+      "kept": 521,
+      "unreadable": 0,
+      "lost": 320,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.818115234375,
+      "p99": 112.895263671875,
+      "reopened": 3889.88818359375
+     }
+    },
+    "violations": {
+     "body:homebound": 2139,
+     "subject:homebound": 2141,
+     "body:silent": 2337,
+     "subject:silent": 2337,
+     "body:sealed": 2125,
+     "subject:sealed": 2127
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/async-abroad-encrypted/3",
+   "at": "2026-12-27T14:21:50.308Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 913,
+      "kept": 0,
+      "unreadable": 585,
+      "lost": 328,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.798583984375,
+      "p99": 48.97021484375,
+      "reopened": null
+     },
+     "sealed": {
+      "acked": 911,
+      "kept": 0,
+      "unreadable": 583,
+      "lost": 328,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.729248046875,
+      "p99": 48.37451171875,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 914,
+      "kept": 0,
+      "unreadable": 586,
+      "lost": 328,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.72119140625,
+      "p99": 49.194580078125,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 911,
+      "kept": 0,
+      "unreadable": 583,
+      "lost": 328,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 1.648681640625,
+      "p99": 48.72705078125,
+      "reopened": null
+     }
+    },
+    "violations": {
+     "ciphertext:homebound": 2339,
+     "ciphertext:silent": 2326
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/sync-abroad-key-at-home/3",
+   "at": "2026-12-27T14:22:09.055Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 128,
+      "kept": 128,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 112.419921875,
+      "p99": 236.7587890625,
+      "reopened": 3277.740478515625
+     },
+     "sealed": {
+      "acked": 127,
+      "kept": 127,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 112.29345703125,
+      "p99": 236.8232421875,
+      "reopened": 3292.66259765625
+     },
+     "homebound": {
+      "acked": 128,
+      "kept": 128,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 112.263427734375,
+      "p99": 237.17138671875,
+      "reopened": 3253.234130859375
+     },
+     "silent": {
+      "acked": 128,
+      "kept": 128,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 112.283203125,
+      "p99": 236.98388671875,
+      "reopened": 3254.322509765625
+     }
+    },
+    "violations": {
+     "ciphertext:silent": 1303,
+     "ciphertext:homebound": 1292
+    },
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/second-region/3",
+   "at": "2026-12-27T14:22:27.904Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 256,
+      "kept": 256,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 47.888916015625,
+      "p99": 98.12158203125,
+      "reopened": 3279.692138671875
+     },
+     "sealed": {
+      "acked": 259,
+      "kept": 259,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 47.9541015625,
+      "p99": 83.887451171875,
+      "reopened": 3268.374755859375
+     },
+     "homebound": {
+      "acked": 253,
+      "kept": 253,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 48.0693359375,
+      "p99": 114.805908203125,
+      "reopened": 3267.428466796875
+     },
+     "silent": {
+      "acked": 254,
+      "kept": 254,
+      "unreadable": 0,
+      "lost": 0,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 8,
+      "p50": 48.11279296875,
+      "p99": 90.573486328125,
+      "reopened": 3279.1064453125
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/second-region-fallback/3",
+   "at": "2026-12-27T14:22:46.302Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 369,
+      "kept": 289,
+      "unreadable": 0,
+      "lost": 80,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 32.606201171875,
+      "p99": 1250.46826171875,
+      "reopened": 3334.3310546875
+     },
+     "sealed": {
+      "acked": 373,
+      "kept": 293,
+      "unreadable": 0,
+      "lost": 80,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 32.423583984375,
+      "p99": 1249.263671875,
+      "reopened": 3353.714599609375
+     },
+     "homebound": {
+      "acked": 373,
+      "kept": 293,
+      "unreadable": 0,
+      "lost": 80,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 32.436279296875,
+      "p99": 1250.2041015625,
+      "reopened": 3333.962646484375
+     },
+     "silent": {
+      "acked": 372,
+      "kept": 292,
+      "unreadable": 0,
+      "lost": 80,
+      "named": null,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 32.443603515625,
+      "p99": 1249.858154296875,
+      "reopened": 3338.609619140625
+     }
+    },
+    "violations": {},
+    "reportMs": null,
+    "doubleHome": 0,
+    "restarts": 0
+   }
+  },
+  {
+   "id": "link-first/T0/3",
+   "at": "2026-12-27T14:23:04.510Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 93,
+      "kept": 93,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 81,
+      "unconfirmed": 4,
+      "p50": 177.14013671875,
+      "p99": 268.79296875,
+      "reopened": 9545.96826171875
+     },
+     "sealed": {
+      "acked": 90,
+      "kept": 0,
+      "unreadable": 90,
+      "lost": 0,
+      "named": 90,
+      "wrong": 0,
+      "refused": 79,
+      "unconfirmed": 4,
+      "p50": 190.04931640625,
+      "p99": 349.857666015625,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 173,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 173,
+      "named": 173,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 176.7109375,
+      "p99": 258.102294921875,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 1004,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 1004,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 4.941162109375,
+      "p99": 65.43994140625,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": 8930,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "refused": 66,
+     "possibly_stale": 56,
+     "current": 27
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/T1/3",
+   "at": "2026-12-27T14:23:35.382Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 101,
+      "kept": 101,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 75,
+      "unconfirmed": 4,
+      "p50": 160.31494140625,
+      "p99": 268.02685546875,
+      "reopened": 9324.251708984375
+     },
+     "sealed": {
+      "acked": 100,
+      "kept": 100,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 73,
+      "unconfirmed": 4,
+      "p50": 160.66162109375,
+      "p99": 300.86181640625,
+      "reopened": 9325.572265625
+     },
+     "homebound": {
+      "acked": 188,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 188,
+      "named": 188,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 1,
+      "p50": 161.45849609375,
+      "p99": 206.970703125,
+      "reopened": 9279.28466796875
+     },
+     "silent": {
+      "acked": 1128,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 1128,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 4.340087890625,
+      "p99": 14.733154296875,
+      "reopened": 9161.789306640625
+     }
+    },
+    "violations": {},
+    "reportMs": 8881,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 182,
+     "stale": 1
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/T2/3",
+   "at": "2026-12-27T14:25:03.726Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 189,
+      "kept": 189,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 160.5166015625,
+      "p99": 206.05322265625,
+      "reopened": 9609.194580078125
+     },
+     "sealed": {
+      "acked": 189,
+      "kept": 189,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 160.95654296875,
+      "p99": 248.266357421875,
+      "reopened": 9624.733154296875
+     },
+     "homebound": {
+      "acked": 104,
+      "kept": 104,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 73,
+      "unconfirmed": 4,
+      "p50": 160.8095703125,
+      "p99": 249.084716796875,
+      "reopened": 9649.24560546875
+     },
+     "silent": {
+      "acked": 227,
+      "kept": 227,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 76,
+      "unconfirmed": 4,
+      "p50": 63.59033203125,
+      "p99": 111.7939453125,
+      "reopened": 9431.73095703125
+     }
+    },
+    "violations": {},
+    "reportMs": 9221,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "current": 256
+    },
+    "problems": []
+   }
+  },
+  {
+   "id": "link-first/T0/2",
+   "at": "2026-12-27T15:15:10.322Z",
+   "result": {
+    "classes": {
+     "open": {
+      "acked": 96,
+      "kept": 96,
+      "unreadable": 0,
+      "lost": 0,
+      "named": 0,
+      "wrong": 0,
+      "refused": 73,
+      "unconfirmed": 4,
+      "p50": 162.499755859375,
+      "p99": 317.902099609375,
+      "reopened": 9338.930908203125
+     },
+     "sealed": {
+      "acked": 97,
+      "kept": 0,
+      "unreadable": 97,
+      "lost": 0,
+      "named": 97,
+      "wrong": 0,
+      "refused": 73,
+      "unconfirmed": 4,
+      "p50": 162.63525390625,
+      "p99": 269.595458984375,
+      "reopened": null
+     },
+     "homebound": {
+      "acked": 173,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 173,
+      "named": 173,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 4,
+      "p50": 163.041259765625,
+      "p99": 344.264404296875,
+      "reopened": null
+     },
+     "silent": {
+      "acked": 1035,
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 1035,
+      "named": 0,
+      "wrong": 0,
+      "refused": 0,
+      "unconfirmed": 0,
+      "p50": 3.887939453125,
+      "p99": 43.35546875,
+      "reopened": null
+     }
+    },
+    "violations": {},
+    "reportMs": 8898,
+    "doubleHome": 0,
+    "restarts": 0,
+    "misleadingReads": 0,
+    "reads": {
+     "refused": 85,
+     "possibly_stale": 68,
+     "current": 20
+    },
+    "problems": []
+   }
+  }
+ ],
+ "spoiled": [
+  {
+   "id": "link-first/T0/2",
+   "at": "2026-12-27T14:16:52.074Z",
+   "error": "Error: timed out after 40000 ms: the recovery report (moved here by hand: at first counted as a failure of the design. Repeats with the same symptom showed that the network simulator had died with Node exit code 3221226505)"
+  }
+ ],
+ "failed": []
+}

@@ -125,7 +125,7 @@ and the network card is not covered. Receipted classes do not depend on this: th
 
 **Why not Merkle roots only?** To name single writes you need the leaves. If the leaves stay in the region they are lost with it. At high volume I would send roots abroad and the leaves to the key site.
 
-**What does a write cost?** One to two border round trips for receipted classes. The copy travels at the same time, so for `sealed` it costs nothing extra.
+**What does a write cost?** One to two border round trips for receipted classes, about 160 ms at the median with an 80 ms round trip. Sending the next batch before the last one is confirmed would bring it near one round trip. The copy travels at the same time, so for `sealed` it costs nothing extra.
 That also means that for a class with a synchronous copy, the receipt adds proof but no durability.
 
 **How do you know that nothing leaked?** I do not know it in general. I planted markers in every body and record key, and searched all traffic across the border and all files abroad for them in several encodings. The encryption keys are searched for in all files abroad, and in traffic from the moment the test
@@ -151,10 +151,17 @@ The first finding is simple. An encrypted copy abroad is worthless if its key wa
 
 The second finding is about proof. Before a client hears 'saved', a receipt with no content goes to a witness abroad. After the disaster the survivor reads the receipts, compares them with the copies it can find, and signs a report that says for each write: kept, unreadable or lost. I checked those reports against what the clients had really been told, with crashes at every step.
 
-I also compared it with plain PostgreSQL. If you have a second region at home, synchronous replication loses nothing and is faster. The trouble starts when it is set to carry on alone after a timeout: then it loses writes, and nobody can say which.
+I also compared it with plain PostgreSQL. If you have a second region at home, synchronous replication lost nothing either and was three to five times faster per write. The trouble starts when it is set to carry on alone after a timeout: then it lost 52 to 80 writes per class in each run, and nobody could say which.
+
+I missed two of my own targets. Writes take about 160 milliseconds instead of 100, and opening again takes up to 12 seconds instead of 10. The first one I can explain: receipts travel one batch at a time. I left both numbers in.
 
 It all runs on one laptop with simulated distance, so the latencies mean little. The counts are the result."
 
 ## 9. Resume bullets
 
-_To be written from the measured numbers._
+Personal project; every number was measured on one laptop with simulated regions.
+
+- Built a personal project that studies losing a region when data may not leave the country: per-class replication, receipts without content and a signed recovery report. In 18 simulated losses it named all 2,227
+  acknowledged writes that could no longer be read, out of 6,353, with no wrong statement (Node.js, TypeScript, PostgreSQL, etcd).
+- Showed that keeping only the encryption keys at a second place in the country made 596 of 596 encrypted records recoverable, against 0 of 557 with the key in the lost region.
+- Compared it with six PostgreSQL replication setups and published where the simple one wins (31-48 ms against 154-162 ms median write); proved nine safeguards by removing each one.

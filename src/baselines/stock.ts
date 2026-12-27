@@ -95,7 +95,7 @@ export async function runStock(name: DesignName, scenario: Scenario, clients = 4
     const cutAt = Date.now();
     // Clients leave A1 at the same moment as in the system under study.
     if (scenario !== 'cut-off') canWrite = false;
-    return await afterLoss(async () => {
+    return await afterLoss(net, async () => {
       await net.isolate('a1');
       const destroyed = (async (): Promise<void> => {
         if (scenario === 'cut-off') return;

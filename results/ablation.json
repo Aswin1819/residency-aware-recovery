@@ -1,0 +1,104 @@
+{
+ "about": "Harm counted with each safeguard on and off. On must be 0, off must not be 0.",
+ "machine": {
+  "cpu": "AMD Ryzen 7 250 w/ Radeon 780M Graphics",
+  "logicalCores": 16,
+  "memoryGb": 14.7,
+  "os": "win32 10.0.26300",
+  "node": "v24.15.0"
+ },
+ "runs": [
+  {
+   "id": "wait for the receipt before answering/on",
+   "at": "2026-12-27T15:42:58.687Z",
+   "result": 0
+  },
+  {
+   "id": "wait for the receipt before answering/off",
+   "at": "2026-12-27T15:43:25.527Z",
+   "result": 179
+  },
+  {
+   "id": "wait for the copy before answering/on",
+   "at": "2026-12-27T15:43:52.254Z",
+   "result": 0
+  },
+  {
+   "id": "wait for the copy before answering/off",
+   "at": "2026-12-27T15:44:23.686Z",
+   "result": 83
+  },
+  {
+   "id": "compare every copy with its receipt/on",
+   "at": "2026-12-27T15:44:55.101Z",
+   "result": 0
+  },
+  {
+   "id": "compare every copy with its receipt/off",
+   "at": "2026-12-27T15:45:23.720Z",
+   "result": 2
+  },
+  {
+   "id": "fence at the place that receives copies/on",
+   "at": "2026-12-27T15:45:50.565Z",
+   "result": 0
+  },
+  {
+   "id": "fence at the place that receives copies/off",
+   "at": "2026-12-27T15:46:14.419Z",
+   "result": 40
+  },
+  {
+   "id": "border guard and the constraint abroad/on",
+   "at": "2026-12-27T15:46:39.704Z",
+   "result": 0
+  },
+  {
+   "id": "border guard and the constraint abroad/off",
+   "at": "2026-12-27T15:47:07.730Z",
+   "result": 691
+  },
+  {
+   "id": "only codes and numbers in logs sent abroad/on",
+   "at": "2026-12-27T15:47:34.363Z",
+   "result": 0
+  },
+  {
+   "id": "only codes and numbers in logs sent abroad/off",
+   "at": "2026-12-27T15:48:02.540Z",
+   "result": 20
+  },
+  {
+   "id": "lease measured on the home's own clock/on",
+   "at": "2026-12-27T15:48:30.673Z",
+   "result": 0
+  },
+  {
+   "id": "lease measured on the home's own clock/off",
+   "at": "2026-12-27T15:49:00.223Z",
+   "result": 87
+  },
+  {
+   "id": "new key stored at the key site before use/on",
+   "at": "2026-12-27T15:49:29.559Z",
+   "result": 0
+  },
+  {
+   "id": "new key stored at the key site before use/off",
+   "at": "2026-12-27T15:50:00.532Z",
+   "result": 44
+  },
+  {
+   "id": "key tags of lost writes/on",
+   "at": "2026-12-27T15:50:31.376Z",
+   "result": 0
+  },
+  {
+   "id": "key tags of lost writes/off",
+   "at": "2026-12-27T15:51:04.514Z",
+   "result": 127
+  }
+ ],
+ "spoiled": [],
+ "failed": []
+}

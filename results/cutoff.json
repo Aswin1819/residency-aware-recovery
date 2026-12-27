@@ -1,0 +1,455 @@
+{
+ "about": "A1 is cut off but alive. doubleHome = acknowledgements by A1 after the first one by the new home.",
+ "machine": {
+  "cpu": "AMD Ryzen 7 250 w/ Radeon 780M Graphics",
+  "logicalCores": 16,
+  "memoryGb": 14.7,
+  "os": "win32 10.0.26300",
+  "node": "v24.15.0"
+ },
+ "runs": [
+  {
+   "id": "async-abroad/1",
+   "at": "2026-12-27T15:27:25.363Z",
+   "result": {
+    "doubleHome": 198
+   }
+  },
+  {
+   "id": "second-region/1",
+   "at": "2026-12-27T15:27:40.186Z",
+   "result": {
+    "doubleHome": 0
+   }
+  },
+  {
+   "id": "second-region-fallback/1",
+   "at": "2026-12-27T15:27:56.390Z",
+   "result": {
+    "doubleHome": 231
+   }
+  },
+  {
+   "id": "T1/1",
+   "at": "2026-12-27T15:28:10.545Z",
+   "result": {
+    "doubleHome": 0,
+    "first": {
+     "open": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "sealed": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "homebound": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 84
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0
+     }
+    },
+    "amended": {
+     "open": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 2
+     },
+     "sealed": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 4
+     },
+     "homebound": {
+      "kept": 84,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 1
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     }
+    },
+    "stillMissing": {
+     "open": 0,
+     "sealed": 0,
+     "homebound": 0,
+     "silent": 607
+    },
+    "oldHomeRefuses": true,
+    "problems": 0
+   }
+  },
+  {
+   "id": "T2/1",
+   "at": "2026-12-27T15:28:38.473Z",
+   "result": {
+    "doubleHome": 0,
+    "first": {
+     "open": {
+      "kept": 84,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "sealed": {
+      "kept": 85,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "homebound": {
+      "kept": 84,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0
+     }
+    },
+    "amended": {
+     "open": {
+      "kept": 84,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 1
+     },
+     "sealed": {
+      "kept": 85,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 1
+     },
+     "homebound": {
+      "kept": 84,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 1
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     }
+    },
+    "stillMissing": {
+     "open": 0,
+     "sealed": 0,
+     "homebound": 0,
+     "silent": 0
+    },
+    "oldHomeRefuses": true,
+    "problems": 0
+   }
+  },
+  {
+   "id": "async-abroad/2",
+   "at": "2026-12-27T15:29:06.134Z",
+   "result": {
+    "doubleHome": 193
+   }
+  },
+  {
+   "id": "second-region/2",
+   "at": "2026-12-27T15:29:20.965Z",
+   "result": {
+    "doubleHome": 0
+   }
+  },
+  {
+   "id": "second-region-fallback/2",
+   "at": "2026-12-27T15:29:37.038Z",
+   "result": {
+    "doubleHome": 227
+   }
+  },
+  {
+   "id": "T1/2",
+   "at": "2026-12-27T15:29:51.141Z",
+   "result": {
+    "doubleHome": 0,
+    "first": {
+     "open": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "sealed": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "homebound": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 81
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0
+     }
+    },
+    "amended": {
+     "open": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 2
+     },
+     "sealed": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 3
+     },
+     "homebound": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 3
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     }
+    },
+    "stillMissing": {
+     "open": 0,
+     "sealed": 0,
+     "homebound": 0,
+     "silent": 629
+    },
+    "oldHomeRefuses": true,
+    "problems": 0
+   }
+  },
+  {
+   "id": "T2/2",
+   "at": "2026-12-27T15:30:19.690Z",
+   "result": {
+    "doubleHome": 0,
+    "first": {
+     "open": {
+      "kept": 85,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "sealed": {
+      "kept": 82,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "homebound": {
+      "kept": 85,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0
+     }
+    },
+    "amended": {
+     "open": {
+      "kept": 85,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     },
+     "sealed": {
+      "kept": 82,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 2
+     },
+     "homebound": {
+      "kept": 85,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     }
+    },
+    "stillMissing": {
+     "open": 0,
+     "sealed": 0,
+     "homebound": 0,
+     "silent": 0
+    },
+    "oldHomeRefuses": true,
+    "problems": 0
+   }
+  },
+  {
+   "id": "async-abroad/3",
+   "at": "2026-12-27T15:30:51.980Z",
+   "result": {
+    "doubleHome": 196
+   }
+  },
+  {
+   "id": "second-region/3",
+   "at": "2026-12-27T15:31:06.602Z",
+   "result": {
+    "doubleHome": 0
+   }
+  },
+  {
+   "id": "second-region-fallback/3",
+   "at": "2026-12-27T15:31:23.425Z",
+   "result": {
+    "doubleHome": 200
+   }
+  },
+  {
+   "id": "T1/3",
+   "at": "2026-12-27T15:31:38.214Z",
+   "result": {
+    "doubleHome": 0,
+    "first": {
+     "open": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "sealed": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "homebound": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 84
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0
+     }
+    },
+    "amended": {
+     "open": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 3
+     },
+     "sealed": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 4
+     },
+     "homebound": {
+      "kept": 84,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 1
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     }
+    },
+    "stillMissing": {
+     "open": 0,
+     "sealed": 0,
+     "homebound": 0,
+     "silent": 567
+    },
+    "oldHomeRefuses": true,
+    "problems": 0
+   }
+  },
+  {
+   "id": "T2/3",
+   "at": "2026-12-27T15:32:07.074Z",
+   "result": {
+    "doubleHome": 0,
+    "first": {
+     "open": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "sealed": {
+      "kept": 84,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "homebound": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0
+     }
+    },
+    "amended": {
+     "open": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 3
+     },
+     "sealed": {
+      "kept": 84,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     },
+     "homebound": {
+      "kept": 81,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 3
+     },
+     "silent": {
+      "kept": 0,
+      "unreadable": 0,
+      "lost": 0,
+      "stranded": 0
+     }
+    },
+    "stillMissing": {
+     "open": 0,
+     "sealed": 0,
+     "homebound": 0,
+     "silent": 0
+    },
+    "oldHomeRefuses": true,
+    "problems": 0
+   }
+  }
+ ],
+ "spoiled": [],
+ "failed": []
+}

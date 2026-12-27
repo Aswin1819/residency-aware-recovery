@@ -25,7 +25,7 @@ export async function runCutOff(o: LabOptions, how: 'network' | 'witness' = 'net
     await sleep(4000);
     if (how === 'network') await lab.net.isolate('a1'); else await lab.killWitness('a1');
     port = lab.port(lab.recoverySite);
-    return await afterLoss(async () => {
+    return await afterLoss(lab.net, async () => {
       const first = await lab.waitForReport();
       await until('writes at the new home', 15_000, async () => w.acked().some((a) => a.by === lab.recoverySite));
       await sleep(2500);

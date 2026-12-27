@@ -162,6 +162,8 @@ forbidden body to a site abroad either, even when it is the only one left. Indep
 4. Each class that can be served is open again within 10 s of the loss.
 5. Median write latency at most one border round trip plus 20 ms.
 
+Result: 1, 2 and 3 were met. 4 was missed (up to 11.7 s) and 5 was missed (154-190 ms against 100 ms). See the README.
+
 ## Experiments
 
 1. **Comparison.** Same writes, region destroyed: six designs on stock PostgreSQL and T0, T1, T2. Also with the link to the second place

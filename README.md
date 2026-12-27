@@ -2,7 +2,13 @@
 
 **If data may not leave a country, what can really survive losing its region, and how can the system prove what it kept, lost or refused to do?**
 
-_The measurements have not been run on this version yet. The result goes here when they have._
+Only data that has **its bytes and its key** in another place the rule allows. Nothing else can be saved, but it can be named.
+Over 18 simulated losses of a region (9 of them with a network failure first), clients held 6,353 confirmations for writes of the three classes that keep a receipt:
+
+- **2,227 of those writes did not survive in readable form. The signed report named every one of them**, and no reported state was wrong. Plain PostgreSQL replication has no such report.
+- **A few hundred bytes of keys at a second place in the country saved every encrypted record** (596 of 596). With the key only in the lost region, 0 of 557 could be read.
+- **If the country has a second region, plain synchronous PostgreSQL also lost nothing, and it was faster**: median write 31-48 ms against 154-162 ms here, and open again after 3.2-3.5 s against 9-12 s. When it was
+  set to carry on alone after one second, it lost 52-80 writes per class and run without a trace.
 
 ```mermaid
 flowchart LR
@@ -65,13 +71,69 @@ More: [design](docs/design.md) · [scored decisions](docs/decisions/README.md) �
 
 ## Evidence
 
-_Not measured yet._
+One laptop (AMD Ryzen 7 250, 14.7 GB, Windows 11, Node 24.15), 27 December 2026. **Regions, delays, cuts and disasters are simulated.** Border round trip 80 ms, in the
+country 10 ms. 16 clients write 600-byte records, 4 per class. 3 runs per cell. Raw data and an [HTML report](results/report.html) are in [results](results).
+
+**Region destroyed without warning.** Per class: share of *acknowledged writes* that the new home can read. An acknowledged write is one that the lost region confirmed to a client.
+Clients stop using that region at the same moment in every design.
+
+| Design | open | sealed | homebound | silent | Forbidden data abroad | Median write¹ | Open again² |
+|---|---|---|---|---|---|---|---|
+| One region, two zones | 0% | 0% | 0% | 0% | none | 1-19 ms | never |
+| Asynchronous copy abroad | 99% | 99% | 99% | 99% | **bodies of 3 classes** | 1-2 ms | 3.3-3.4 s |
+| The same, encrypted, key in the region | 0% | 0% | 0% | 0% | **ciphertext of 2 classes** | 1-2 ms | never |
+| Synchronous encrypted copy abroad, key also at a second place | 100% | 100% | 100% | 100% | **ciphertext of 2 classes** | 92-107 ms | 3.3-3.7 s |
+| Second region at home, synchronous | 100% | 100% | 100% | 100% | none | 31-44 ms | 3.2-3.4 s |
+| This project T0: nothing else at home | 100% | 0%³ | 0%³ | 0% | none | 154-181 ms | 7.9-9.2 s (`open`) |
+| This project T1: key site | 100% | 100% | 0%³ | 0% | none | 156-170 ms | 9.6-10.9 s |
+| This project T2: second region | 100% | 100% | 100% | 100% | none | 154-162 ms | 9.3-11.7 s |
+
+¹ Range over runs and classes of the per-run median; for this project without `silent`, which waits for no receipt (4-7 ms in T0 and T1, 48-53 ms in T2). ² From the loss to the first acknowledged write. ³ Every one of these writes is named in the report.
+
+**The link to the second place fails four seconds before the loss**
+
+| Design | Acknowledged writes lost, per class and run | Named |
+|---|---|---|
+| Asynchronous copy abroad | 320-372 | no report |
+| Second region, synchronous | 0; it stops answering all writes | no report |
+| Second region, carries on alone after 1 s | 52-80 | no report |
+| T1 | `open`, `sealed`: 0, new ones refused with a reason. `homebound`: 184-189 | all |
+| T2 | 0; only `homebound` and `silent` are refused | nothing to name |
+
+**Lag budget for receipts** (`homebound`, T1). *Unnamed* = acknowledged, lost and missing from the report. In these runs the witness is unreachable for two seconds before the loss.
+
+| Budget | Median write | Unnamed per run | The report says "at most" |
+|---|---|---|---|
+| 0 (default) | 162-172 ms | 0 | 0 |
+| 20 | 5-6 ms | 7-20 | 20 |
+| 100 | 4-6 ms | 88-100 | 100 |
+| none | 5 ms | 176-280 | unknown |
+
+**Cut off but still running.** *Double home* = acknowledgements by the old home after the first one by the new home. Asynchronous copy: 193-198 per run. Second region with fallback: 200-231.
+Strict synchronous: 0. This project: 0. After A1 came back, all 81-84 `homebound` writes per run that the T1 report had called lost were found, checked against their receipts and accepted.
+
+**Crashes.** A process killed at 11 named steps of a write or a recovery, in T1 and T2 (22 cases, 3,378 acknowledged writes with receipts): 0 unnamed, 0 wrong states, 0 misleading reads, 0 double homes, 0 leaks.
+
+**Each safeguard is needed.** [Nine safeguards](src/ablation.ts) are switched off one at a time. Each time a check fails that passes with it, for example 179 unnamed writes without receipts and 44 unreadable ones when
+the key is stored late. CI repeats this.
+
+**Targets set before measuring:** no unnamed write, no wrong state, no leak, no double home, `sealed` complete in T1, everything complete in T2: **met**. Open again within 10 s: **missed** (up to 11.7 s).
+Median write at most 100 ms: **missed** (154-190 ms over both scenarios), because receipts of one class are sent one batch at a time and a write often waits for the batch before it.
+
+**Spoiled runs:** 2 of 132. The simulator crashed with a Node error known on this computer, and the runs were repeated. The first was counted as a failure of the design until repeats showed the cause; the note is in
+[compare.json](results/compare.json). A run in which something fails *after* the loss for any other reason is reported and never repeated. There was none.
+
+### Which one to use
+
+- A second region in the country: **synchronous PostgreSQL**, unless you need the list of losses, or refusal per class instead of for everything.
+- One region, and ciphertext may leave: **a synchronous encrypted copy abroad with the key at a second place at home**. This is simple and faster than this project. Test that the key is really there.
+- Mixed rules, or data that may not leave even encrypted: then the classes, the guard and the receipts of this project start to pay.
 
 ## Limits
 
 - **Simulated.** One laptop, delays and cuts made by a proxy, 80 ms across the border and 10 ms in the country. Latencies are not predictions. The counts depend on the order of steps.
 - **The report is complete up to the last receipt it names.** If the witness hid the newest receipts, only clients with signed answers could show it.
-- **`silent` cannot be proven.** Without a receipt, nobody can say what is missing.
+- **`silent` cannot be proven.** Without a receipt, nobody can say what is missing, and what a returned region brings back cannot be checked. It stays there and is not taken over (567-629 writes per run in T1).
 - **Receipts and tags reveal something:** how many writes happen and when, and with tags which writes concern the same record.
 - **The scanner finds planted markers** in plain, base64, hex and UTF-16 form. It would miss compressed or otherwise changed data.
 - **Sites are trusted to sign honestly.** The site abroad cannot forge receipts for classes it may not serve, but whoever holds a home site's signing key can.

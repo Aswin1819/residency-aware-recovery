@@ -1,0 +1,308 @@
+{
+ "about": "Class homebound in T1. budget = how many writes may be acknowledged before their receipt is abroad.",
+ "machine": {
+  "cpu": "AMD Ryzen 7 250 w/ Radeon 780M Graphics",
+  "logicalCores": 16,
+  "memoryGb": 14.7,
+  "os": "win32 10.0.26300",
+  "node": "v24.15.0"
+ },
+ "runs": [
+  {
+   "id": "sudden/0/1",
+   "at": "2026-12-27T15:15:40.017Z",
+   "result": {
+    "p50": 160.654052734375,
+    "p99": 273.12548828125,
+    "acked": 100,
+    "refused": 0,
+    "unnamed": 0,
+    "stated": 0
+   }
+  },
+  {
+   "id": "sudden/20/1",
+   "at": "2026-12-27T15:16:15.089Z",
+   "result": {
+    "p50": 7.945556640625,
+    "p99": 156.1865234375,
+    "acked": 516,
+    "refused": 0,
+    "unnamed": 5,
+    "stated": 20
+   }
+  },
+  {
+   "id": "sudden/100/1",
+   "at": "2026-12-27T15:16:51.187Z",
+   "result": {
+    "p50": 6.792724609375,
+    "p99": 51.697509765625,
+    "acked": 595,
+    "refused": 0,
+    "unnamed": 16,
+    "stated": 100
+   }
+  },
+  {
+   "id": "sudden/none/1",
+   "at": "2026-12-27T15:17:24.890Z",
+   "result": {
+    "p50": 7.330810546875,
+    "p99": 102.044189453125,
+    "acked": 606,
+    "refused": 0,
+    "unnamed": 17,
+    "stated": null
+   }
+  },
+  {
+   "id": "witness-first/0/1",
+   "at": "2026-12-27T15:17:57.037Z",
+   "result": {
+    "p50": 172.403076171875,
+    "p99": 227.701416015625,
+    "acked": 100,
+    "refused": 1,
+    "unnamed": 0,
+    "stated": 0
+   }
+  },
+  {
+   "id": "witness-first/20/1",
+   "at": "2026-12-27T15:18:29.985Z",
+   "result": {
+    "p50": 6.4140625,
+    "p99": 47.342529296875,
+    "acked": 576,
+    "refused": 0,
+    "unnamed": 20,
+    "stated": 20
+   }
+  },
+  {
+   "id": "witness-first/100/1",
+   "at": "2026-12-27T15:19:03.461Z",
+   "result": {
+    "p50": 6.461669921875,
+    "p99": 41.212158203125,
+    "acked": 652,
+    "refused": 0,
+    "unnamed": 88,
+    "stated": 100
+   }
+  },
+  {
+   "id": "witness-first/none/1",
+   "at": "2026-12-27T15:19:31.790Z",
+   "result": {
+    "p50": 5.1865234375,
+    "p99": 43.4775390625,
+    "acked": 727,
+    "refused": 0,
+    "unnamed": 176,
+    "stated": null
+   }
+  },
+  {
+   "id": "sudden/0/2",
+   "at": "2026-12-27T15:19:58.218Z",
+   "result": {
+    "p50": 170.890625,
+    "p99": 258.609619140625,
+    "acked": 97,
+    "refused": 0,
+    "unnamed": 0,
+    "stated": 0
+   }
+  },
+  {
+   "id": "sudden/20/2",
+   "at": "2026-12-27T15:20:25.159Z",
+   "result": {
+    "p50": 5.3466796875,
+    "p99": 102.15380859375,
+    "acked": 541,
+    "refused": 0,
+    "unnamed": 15,
+    "stated": 20
+   }
+  },
+  {
+   "id": "sudden/100/2",
+   "at": "2026-12-27T15:21:04.324Z",
+   "result": {
+    "p50": 5.502197265625,
+    "p99": 93.466796875,
+    "acked": 560,
+    "refused": 0,
+    "unnamed": 16,
+    "stated": 100
+   }
+  },
+  {
+   "id": "sudden/none/2",
+   "at": "2026-12-27T15:21:31.416Z",
+   "result": {
+    "p50": 4.50146484375,
+    "p99": 207.12890625,
+    "acked": 580,
+    "refused": 0,
+    "unnamed": 16,
+    "stated": null
+   }
+  },
+  {
+   "id": "witness-first/0/2",
+   "at": "2026-12-27T15:21:59.025Z",
+   "result": {
+    "p50": 161.546875,
+    "p99": 257.218017578125,
+    "acked": 100,
+    "refused": 1,
+    "unnamed": 0,
+    "stated": 0
+   }
+  },
+  {
+   "id": "witness-first/20/2",
+   "at": "2026-12-27T15:22:25.843Z",
+   "result": {
+    "p50": 5.060546875,
+    "p99": 55.801513671875,
+    "acked": 559,
+    "refused": 0,
+    "unnamed": 20,
+    "stated": 20
+   }
+  },
+  {
+   "id": "witness-first/100/2",
+   "at": "2026-12-27T15:22:52.665Z",
+   "result": {
+    "p50": 4.491943359375,
+    "p99": 48.26416015625,
+    "acked": 704,
+    "refused": 0,
+    "unnamed": 100,
+    "stated": 100
+   }
+  },
+  {
+   "id": "witness-first/none/2",
+   "at": "2026-12-27T15:23:19.300Z",
+   "result": {
+    "p50": 4.92041015625,
+    "p99": 51.6171875,
+    "acked": 811,
+    "refused": 0,
+    "unnamed": 265,
+    "stated": null
+   }
+  },
+  {
+   "id": "sudden/0/3",
+   "at": "2026-12-27T15:23:46.887Z",
+   "result": {
+    "p50": 162.22900390625,
+    "p99": 223.774169921875,
+    "acked": 101,
+    "refused": 0,
+    "unnamed": 0,
+    "stated": 0
+   }
+  },
+  {
+   "id": "sudden/20/3",
+   "at": "2026-12-27T15:24:13.954Z",
+   "result": {
+    "p50": 5.015869140625,
+    "p99": 49.372802734375,
+    "acked": 560,
+    "refused": 0,
+    "unnamed": 13,
+    "stated": 20
+   }
+  },
+  {
+   "id": "sudden/100/3",
+   "at": "2026-12-27T15:24:41.317Z",
+   "result": {
+    "p50": 4.910400390625,
+    "p99": 68.25,
+    "acked": 583,
+    "refused": 0,
+    "unnamed": 16,
+    "stated": 100
+   }
+  },
+  {
+   "id": "sudden/none/3",
+   "at": "2026-12-27T15:25:08.265Z",
+   "result": {
+    "p50": 4.772705078125,
+    "p99": 60.9267578125,
+    "acked": 529,
+    "refused": 0,
+    "unnamed": 12,
+    "stated": null
+   }
+  },
+  {
+   "id": "witness-first/0/3",
+   "at": "2026-12-27T15:25:35.539Z",
+   "result": {
+    "p50": 161.50390625,
+    "p99": 237.258056640625,
+    "acked": 101,
+    "refused": 4,
+    "unnamed": 0,
+    "stated": 0
+   }
+  },
+  {
+   "id": "witness-first/20/3",
+   "at": "2026-12-27T15:26:03.094Z",
+   "result": {
+    "p50": 5.5419921875,
+    "p99": 67.66845703125,
+    "acked": 549,
+    "refused": 0,
+    "unnamed": 7,
+    "stated": 20
+   }
+  },
+  {
+   "id": "witness-first/100/3",
+   "at": "2026-12-27T15:26:30.864Z",
+   "result": {
+    "p50": 4.50927734375,
+    "p99": 52.308349609375,
+    "acked": 677,
+    "refused": 0,
+    "unnamed": 100,
+    "stated": 100
+   }
+  },
+  {
+   "id": "witness-first/none/3",
+   "at": "2026-12-27T15:26:57.077Z",
+   "result": {
+    "p50": 5.18505859375,
+    "p99": 9.8837890625,
+    "acked": 902,
+    "refused": 0,
+    "unnamed": 280,
+    "stated": null
+   }
+  }
+ ],
+ "spoiled": [
+  {
+   "id": "sudden/100/2",
+   "at": "2026-12-27T15:20:51.014Z",
+   "error": "Error: the network simulator ended with 3221226505: "
+  }
+ ],
+ "failed": []
+}

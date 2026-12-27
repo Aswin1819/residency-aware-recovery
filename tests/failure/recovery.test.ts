@@ -18,7 +18,8 @@ test('the recovering site loses the witness while it takes over, and finishes la
     for (let i = 0; i < 5; i++) await post(lab.port('a1'), '/write', { stream: 'open', ...sample('open', i) });
     await lab.destroy('a1');
     // One more copy arrived abroad whose receipt did not. A2 has to write that receipt before it can open the class.
-    const seq = (await lab.receipts()).open!.flatMap((b) => b.items).length + 1, plain = { ...sample('open', 9), blind: newBlind() };
+    const receipts = await until('a new leader of the witness', 10_000, () => lab.receipts());
+    const seq = receipts.open!.flatMap((b) => b.items).length + 1, plain = { ...sample('open', 9), blind: newBlind() };
     await bodies(PORTS.pg.b1, `INSERT INTO journal (stream, seq, epoch, key, body, blind, c) VALUES ('open', ${seq}, 1, '${plain.key}', '${plain.body}', '\\x${plain.blind.toString('hex')}', '\\x${commitment('open', seq, plain).toString('hex')}')`);
     await until('A2 to have taken the copies', 40_000, async () => (await bodies(PORTS.pg.a2, `SELECT stream AS v FROM marks WHERE stream = 'open'`)).length === 1, 2);
     await lab.net.cut(['a2', 'b1'], ['a2', 'c1']);
