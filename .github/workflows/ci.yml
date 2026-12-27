@@ -1,0 +1,24 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part:
+          - npm run typecheck && npm run test:unit && npm run demo
+          - node --test tests/integration/loss.test.ts
+          - node --test tests/integration/rules.test.ts && node --test tests/failure/crash.test.ts
+          - node --test tests/failure/cutoff.test.ts
+          - node --test tests/failure/ablation.test.ts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: ${{ matrix.part }}

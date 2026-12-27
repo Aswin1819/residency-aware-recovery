@@ -1,0 +1,38 @@
+{
+  "name": "residency-aware-recovery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "What survives losing a region when data may not leave the country, and a report that names what was kept, lost or refused",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "test:unit": "node --test \"tests/unit/*.test.ts\"",
+    "demo": "node experiments/demo.ts",
+    "experiment:compare": "node experiments/compare.ts",
+    "experiment:budget": "node experiments/budget.ts",
+    "experiment:cutoff": "node experiments/cutoff.ts",
+    "experiment:crash": "node experiments/crash.ts",
+    "experiment:ablation": "node experiments/ablation.ts",
+    "report": "node experiments/report.ts"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "typescript": "7.1.2"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "18.4.0-beta.17",
+    "@embedded-postgres/linux-x64": "18.4.0-beta.17",
+    "@embedded-postgres/linux-arm64": "18.4.0-beta.17",
+    "@embedded-postgres/darwin-arm64": "18.4.0-beta.17",
+    "@embedded-postgres/darwin-x64": "18.4.0-beta.17"
+  }
+}
